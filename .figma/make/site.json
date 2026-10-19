@@ -1,0 +1,14 @@
+{
+  "title": "All Things Simulator",
+  "description": "Колекція інтерактивних інструментів, маленьких симуляцій і браузерних механізмів. Корисні речі, некорисні речі, і все між ними.",
+  "language": "uk",
+  "robots": {
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.svg"
+  },
+  "accessibility": {
+    "addBypassLinks": true
+  }
+}
