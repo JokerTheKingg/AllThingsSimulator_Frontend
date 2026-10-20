@@ -1,40 +1,165 @@
-# all-things-simulator
+# AllThingsSimulator — Frontend
 
-React + Vite + Tailwind CSS project. Звичайний Vite-проєкт, без прив'язки до Figma Make.
+React + Vite + Tailwind v4 + TypeScript. Сайт-колекція інтерактивних мініінструментів
+(годинник, таймер, калькулятор, лінійка, лічильник Гейгера, радіо…).
 
-## Development Server
+Проєкт семестрової роботи, робиться вдвох. Бекенд — окремий репозиторій
+**AllThingsSimulator_Backend** (приватний).
 
-Dev-сервер запускається вручну: `npm run dev`. Порт — `$PORT` (за замовчуванням 8443).
+> Цей файл — документація **для людей і для AI-агентів**, які працюють у цьому репо.
+> Перед тим, як щось міняти — прочитай розділи «Правила» і «Не чіпати».
 
-- Preview URL: http://localhost:8443/
-- Hot reload: Changes to source files are reflected immediately
+---
 
-## Project Structure
+## Стек
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+| Що | Версія | Навіщо |
+|---|---|---|
+| React / React DOM | 19 | UI |
+| react-router-dom | 7 | сторінки інструментів (`/tools/:slug`) |
+| Vite | 8 | dev-сервер і збірка |
+| TypeScript | 5.7 | типи, `strict: true` |
+| Tailwind CSS | v4 | встановлений, але **дизайн написане на кастомному CSS** |
+| oxfmt | 0.2 | форматування (`npm run format`) |
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and the `@` alias for `src`
+**Важливо про Tailwind:** плагін `@tailwindcss/vite` увімкнено, і хоча utility-класів
+у розмітці майже нема, `@import "tailwindcss"` у `src/index.css` дає **preflight** —
+нормалізацію стилів браузера. Весь дизайн спирається на неї (скинуті margin у
+заголовках, дефолтний вигляд кнопок, `box-sizing`).
+**Не видаляй цей імпорт** — сайт візуально розвалиться.
 
-## Dependencies
+## Як запустити
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+```bash
+npm install
+npm run dev        # http://localhost:8443  (порт змінюється через PORT)
+npm run build      # -> dist/
+npm run preview
+npm run format     # oxfmt
+```
 
-## Styling
+Перевірка типів: `npx tsc --noEmit`.
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+Змінні оточення (необов'язкові):
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+| Змінна | Призначення |
+|---|---|
+| `VITE_API_URL` | базовий URL бекенду, наприклад `https://ats-backend.onrender.com`. Без неї фронт працює на локальному каталозі. |
+| `PORT` | порт dev-сервера (за замовчуванням 8443) |
 
-## Code quality
+## Структура
 
-- Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
-- Ensure JSX tags are closed and braces are balanced.
-- Export components as default exports.
+```
+index.html                  HTML-шелл: #root, підключення /src/main.tsx
+vite.config.ts              react + tailwind + alias @ -> src
+src/
+  main.tsx                  entrypoint, обгортає <BrowserRouter>
+  App.tsx                   layout + роути (майже нічого іншого)
+  index.css                 дизайн-токени + усі стилі (єдиний css-файл)
+  data/
+    types.ts                тип Tool — єдине джерело правди по формі даних
+    categories.ts           список категорій + тип CategoryFilter
+    tools.local.ts          локальний каталог інструментів (fallback + сід)
+  lib/
+    api.ts                  клієнт бекенду: fetchTools(), fetchTool()
+    useTools.ts             хук: каталог з API, при помилці — локальний
+    useTheme.ts             світла/темна тема + localStorage
+  components/               Header, Hero, Marquee, ToolGrid, ToolCard, Filters,
+                            Randomizer, Footer, ThemeToggle, Icon
+  pages/
+    Home.tsx                головна: hero + каталог + рандомайзер
+    ToolPage.tsx            сторінка інструмента за :slug
+  tools/                    реалізації інструментів
+    registry.tsx            slug -> компонент
+    timer/TimerTool.tsx
+    calculator/CalculatorTool.tsx
+```
+
+## Правила
+
+1. **Каталог = API, локальна копія завжжи під рукою.**
+   `data/tools.local.ts` — це те, що показується, коли бекенд недоступний. Бекенд
+   приходить з тим самим JSON-контрактом. Не видаляй локальний каталог «на заміну
+   API» — без нього сайт порожній без інтернета.
+2. **Тип `Tool` живe в одному місці** (`data/types.ts`). Бекенд має віддавати
+   ті самі поля, інакше `lib/api.ts` доведеться латати.
+3. **Інструмент = файл у `src/tools/<slug>/` + рядок у `tools/registry.tsx`.**
+   Не пиши інструменти всередині `App.tsx` або `Home.tsx` — їх там швидко стане
+   нечитабельно.
+4. **Дизайн не чіпаємо без причини.** Стилі — в `src/index.css`, токени — в `:root`
+   (кольори, шрифти). Компоненти не мають своїх файлів стилів.
+5. **Нові залежності — тільки після обговорення.** Проєкт навмисно легкий.
+6. **Коміт-меседжі описують, що змінилося**, а не навіщо. Без «chore: зробимо X» —
+   це формулювання задачі, а не зміни.
+
+## Не чіпати без явної домовленості
+
+- `src/index.css` — існуючий дизайн. Дрібні правки ок, але не переписуй.
+- `@import "tailwindcss"` в `src/index.css` — це preflight (див. «Стек»).
+- `vite.config.ts`, `tsconfig.json` — змінюй лише якщо є конкретна причина.
+- `data/types.ts` — зміна полів ламає контракт із бекендом.
+
+## Робота з гілками
+
+```
+main    — стабільна версія, те, що показуєш викладачу
+dev     — інтеграційна гілка, сюди зливається вся розробка
+feature/*  — окрема фіча/інструмент, гілка від dev
+hotfix/*   — термінове виправлення, гілка від main
+```
+
+- Фіча: `git switch -c feature/timer dev` → коміти → PR у `dev`.
+- Реліз: PR `dev` → `main`.
+- Баг, що злетів на `main`: `git switch -c hotfix/xxx main` → fix →
+  `git switch dev && git cherry-pick <hash>`.
+- Синхронізувати гілки: `git switch dev && git pull && git merge main`.
+- Міграції БД — окремою гілкою від `dev`, зливаються в `dev` після перевірки.
+
+## Контракт із бекендом
+
+Бекенд: репозиторій **AllThingsSimulator_Backend** (приватний), MVC.
+
+Ендпоїнти, які очікує фронт:
+
+```
+GET /api/tools          -> Tool[]
+GET /api/tools/{slug}   -> Tool
+GET /api/health         -> { "ok": true }
+```
+
+Форма `Tool`:
+
+```json
+{
+  "slug": "geiger",
+  "name": "Майже лічильник Гейгера",
+  "category": "Симулятори",
+  "description": "Безпечний детектор радіації для світу без жодної радіації.",
+  "meta": "18 CPM",
+  "accent": "green",
+  "icon": "radar",
+  "status": "ready"
+}
+```
+
+- `status`: `ready` | `planned`. `planned` — картка не має кнопки «ВІДКРИТИ».
+- `icon`: ключ із `components/Icon.tsx`. Новий іконковий ключ → додати і в бекенд.
+- `category`: один із `Щоденні інструменти | Симулятори | Експерименти | Випадкове`.
+- `accent`: `red | blue | yellow | green`.
+
+Фронт не падає, якщо бек недоступний: `lib/api.ts` повертає `null`, `useTools`
+залишає локальний каталог. Це навмисно — щоб сайт жив у розробці без бекенда.
+
+## Стан проєкту
+
+- Готово: дизайн і каркас сторінки, роутер, каркас сторінки інструмента,
+  локальний каталог із 12 інструментів, клієнт API з fallback, таймер, калькулятор.
+- Не зроблено: решта інструментів (усі `planned`), інтеграція з бекендом (контракт
+  описаний вище, але бек ще не віддає `GET /api/tools`), деплой.
+- Відомо: `dev` синхронізовано з `main`; бекенд не віддає даних — фронт живе на
+  локальному каталозі.
+
+## Локальні нотатки
+
+Локальний стан (що вже зроблено, що ламається) тримай у `PROJECT_NOTES.md` —
+це журнал для наступних сесій і для іншого агента.

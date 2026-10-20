@@ -1,0 +1,59 @@
+import { Link, useParams } from "react-router-dom";
+
+import { useTools } from "@/lib/useTools";
+import { TOOL_COMPONENTS } from "@/tools/registry";
+
+export function ToolPage() {
+  const { slug } = useParams();
+  const { tools } = useTools();
+  const tool = slug ? tools.find((item) => item.slug === slug) : undefined;
+
+  if (!tool) {
+    return (
+      <main className="tool-page">
+        <Link className="back-link" to="/">
+          ← Назад до колекції
+        </Link>
+        <div className="tool-placeholder">
+          <span>НЕ ЗНАЙДЕНО</span>
+          <h1>Такого інструмента тут немає.</h1>
+          <Link className="tool-btn" to="/">
+            До колекції
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  const ToolComponent = TOOL_COMPONENTS[tool.slug];
+
+  return (
+    <main className="tool-page">
+      <Link className="back-link" to="/">
+        ← Назад до колекції
+      </Link>
+
+      <header className="tool-page-head">
+        <div>
+          <span className="section-number">ІНСТРУМЕНТ / {tool.category.toUpperCase()}</span>
+          <h1>{tool.name}</h1>
+          <p>{tool.description}</p>
+        </div>
+        <div className={`tool-page-badge accent-${tool.accent}`}>{tool.meta}</div>
+      </header>
+
+      {ToolComponent ? (
+        <ToolComponent tool={tool} />
+      ) : (
+        <div className="tool-placeholder">
+          <span>В РОБОТІ</span>
+          <h2>Цей інструмент ще збирають.</h2>
+          <p>Повертайся пізніше — або обери щось готове з колекції.</p>
+          <Link className="tool-btn" to="/">
+            До колекції
+          </Link>
+        </div>
+      )}
+    </main>
+  );
+}

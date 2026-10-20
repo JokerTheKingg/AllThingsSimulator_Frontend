@@ -1,0 +1,83 @@
+import { useEffect, useState } from "react";
+
+export function Hero({ onSurprise }: { onSurprise: () => void }) {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setTime(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const utcOffset = String(-time.getTimezoneOffset() / 60).padStart(2, "0");
+
+  return (
+    <section className="hero" id="about">
+      <div className="hero-copy">
+        <div className="eyebrow">
+          <span>●</span> ШУХЛЯ ДИВНИХ РЕЧЕЙ З ІНТЕРНЕТУ
+        </div>
+        <h1>
+          Корисні речі.
+          <br />
+          <em>Некорисні речі.</em>
+          <br />
+          І все між ними.
+        </h1>
+        <p>
+          Колекція інтерактивних інструментів, маленьких симуляцій і браузерних механізмів, що
+          постійно зростає. Без входу. Без інструкцій. Просто натискай.
+        </p>
+        <div className="hero-actions">
+          <a className="primary-button" href="#toolbox">
+            Відкрити колекцію <span>↓</span>
+          </a>
+          <button className="text-button" onClick={onSurprise}>
+            <span className="dice">◆</span> Здивуй мене
+          </button>
+        </div>
+      </div>
+
+      <div className="hero-machine" aria-label="Демонстрація симулятора живого годинника">
+        <div className="machine-label">
+          <span>ІНСТРУМЕНТ № 003</span>
+          <span className="live-dot">НАЖИВО</span>
+        </div>
+        <div className="clock-face">
+          <span className="clock-city">ЛОКАЛЬНИЙ / ЗЕМЛЯ</span>
+          <strong>
+            {time.toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+              second: "2-digit",
+              hour12: false,
+            })}
+          </strong>
+          <span>
+            {time
+              .toLocaleDateString("uk-UA", {
+                weekday: "long",
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })
+              .toUpperCase()}
+          </span>
+          <div className="clock-grid" aria-hidden="true" />
+        </div>
+        <div className="machine-controls">
+          <div>
+            <span>UTC</span>
+            <b>{utcOffset}</b>
+          </div>
+          <div>
+            <span>СЕКУНДИ</span>
+            <b>{String(time.getSeconds()).padStart(2, "0")}</b>
+          </div>
+          <button aria-label="Налаштування годинника">↗</button>
+        </div>
+        <div className="orbit orbit-one" />
+        <div className="orbit orbit-two" />
+      </div>
+    </section>
+  );
+}
