@@ -15,7 +15,7 @@ export function Footer() {
           SIMULATOR
         </span>
       </Link>
-      <p>Маленький куточок інтернету для корисних інструментів і сумнівних ідей.</p>
+      <p>Маленький куточок інтернету для корисних(ні) інструментів і сумнівних ідей.</p>
       <div className="footer-links">
         <Link to="/#toolbox">Переглянути все</Link>
         <Link to="/#about">Про проєкт</Link>

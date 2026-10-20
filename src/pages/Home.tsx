@@ -56,7 +56,7 @@ export function Home({ query, onQueryChange }: HomeProps) {
           <div>
             <span className="section-number">01 / КОЛЕКЦІЯ</span>
             <h2>
-              Обери штуку.
+              Обери інструмент
               <br />
               Поглянь, що буде.
             </h2>
@@ -83,7 +83,7 @@ export function Home({ query, onQueryChange }: HomeProps) {
         {filteredTools.length === 0 && (
           <div className="empty-state">
             <span>НЕМАЄ СИГНАЛУ</span>
-            <h3>У шухляді нічого такого немає.</h3>
+            <h3>У збірнику нічого такого немає.</h3>
             <button onClick={resetFilters}>Скинути фільтри</button>
           </div>
         )}

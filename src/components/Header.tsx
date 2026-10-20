@@ -56,7 +56,7 @@ export function Header({ query, onQueryChange, theme, onToggleTheme }: HeaderPro
             placeholder="Знайти щось..."
             aria-label="Пошук інструментів"
           />
-          <kbd>⌘ K</kbd>
+          {/* <kbd>⌘ K</kbd> --hotkey(i hate that symbol -> ⌘ just trash)*/}
         </label>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
