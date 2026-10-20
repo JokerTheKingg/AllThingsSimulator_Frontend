@@ -37,46 +37,66 @@ export function Hero({ onSurprise }: { onSurprise: () => void }) {
         </div>
       </div>
 
-      <div className="hero-machine" aria-label="Демонстрація симулятора живого годинника">
-        <div className="machine-label">
-          <span>ІНСТРУМЕНТ № 003</span>
-          <span className="live-dot">НАЖИВО</span>
-        </div>
-        <div className="clock-face">
-          <span className="clock-city">ЛОКАЛЬНИЙ / ЗЕМЛЯ</span>
-          <strong>
-            {time.toLocaleTimeString([], {
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-              hour12: false,
-            })}
-          </strong>
-          <span>
-            {time
-              .toLocaleDateString("uk-UA", {
-                weekday: "long",
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-              })
-              .toUpperCase()}
-          </span>
-          <div className="clock-grid" aria-hidden="true" />
-        </div>
-        <div className="machine-controls">
-          <div>
-            <span>UTC</span>
-            <b>{utcOffset}</b>
+      <div className="hero-visual">
+        <div className="orbital-field" aria-hidden="true">
+          <div className="orbit-track orbit-track-outer">
+            <i className="orbit-node orbit-node-red" />
           </div>
-          <div>
-            <span>СЕКУНДИ</span>
-            <b>{String(time.getSeconds()).padStart(2, "0")}</b>
+          <div className="orbit-track orbit-track-inner">
+            <i className="orbit-node orbit-node-yellow" />
           </div>
-          <button aria-label="Налаштування годинника">↗</button>
+          <div className="coordinate-axis axis-horizontal" />
+          <div className="coordinate-axis axis-vertical" />
+          <div className="hero-shape" />
+          <span className="orbit-index">03</span>
         </div>
-        <div className="orbit orbit-one" />
-        <div className="orbit orbit-two" />
+
+        <div className="hero-machine" aria-label="Демонстрація симулятора живого годинника">
+          <div className="machine-label">
+            <span>ІНСТРУМЕНТ № 003</span>
+            <span className="live-dot">НАЖИВО</span>
+          </div>
+          <div className="clock-face">
+            <span className="clock-city">ЛОКАЛЬНИЙ / ЗЕМЛЯ</span>
+            <strong>
+              {time.toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false,
+              })}
+            </strong>
+            <span>
+              {time
+                .toLocaleDateString("uk-UA", {
+                  weekday: "long",
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })
+                .toUpperCase()}
+            </span>
+            <div className="clock-grid" aria-hidden="true" />
+          </div>
+          <div className="machine-controls">
+            <div>
+              <span>UTC</span>
+              <b>{utcOffset}</b>
+            </div>
+            <div>
+              <span>СЕКУНДИ</span>
+              <b>{String(time.getSeconds()).padStart(2, "0")}</b>
+            </div>
+            <button aria-label="Налаштування годинника">↗</button>
+          </div>
+          <div className="orbit orbit-one" aria-hidden="true" />
+          <div className="orbit orbit-two" aria-hidden="true" />
+        </div>
+
+        <div className="orbit-status" aria-hidden="true">
+          <span>ОРБІТА / 03</span>
+          <b>СТАБІЛЬНА</b>
+        </div>
       </div>
     </section>
   );
