@@ -34,7 +34,3 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
-
-# Figma Make local artifacts (site.json — required by vite.config.ts — лишаємо в git)
-.figma/make/deploy-preview/
-.figma/**/*.local

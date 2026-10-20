@@ -330,7 +330,8 @@ export default function App() {
           )}
         </section>
 
-        <section className="randomizer">
+          {/* button surprise me(big yellow section at the bottom) */}
+        {/* <section className="randomizer">
           <div className="random-symbol" aria-hidden="true">?</div>
           <div>
             <span>НЕ МОЖЕШ ВИРІШИТИ?</span>
@@ -338,7 +339,7 @@ export default function App() {
             <p>Один клік. Один випадковий інструмент. Можливо, корисний.</p>
           </div>
           <button onClick={surpriseMe}>ЗДИВУЙ МЕНЕ <span>◆</span></button>
-        </section>
+        </section> */}
       </main>
 
       <footer id="footer">
@@ -353,8 +354,8 @@ export default function App() {
           <a href="mailto:hello@example.com">Запропонувати штуку</a>
         </div>
         <div className="footer-bottom">
-          <span>СТВОРЕНО З ЦІКАВОСТІ / 2025</span>
-          <span>СТАН СИСТЕМИ: <i /> ПЕРЕВАЖНО НОРМАЛЬНИЙ</span>
+          <span>СТВОРЕНО З ЦІКАВОСТІ / 2026</span>
+          <span>СТАН СИСТЕМИ: <i /> НАПЕВНО НОРМАЛЬНИЙ</span>
         </div>
       </footer>
     </div>
