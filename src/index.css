@@ -128,9 +128,11 @@ kbd { font: 10px "DM Mono"; padding: 4px 6px; border: 1px solid var(--line); bac
 }
 
 .marquee { background: var(--ink); color: white; height: 45px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; font: 500 11px "DM Mono"; letter-spacing: .1em; }
-.marquee div { min-width: max-content; animation: slide 24s linear infinite; }
-.marquee span { color: var(--yellow); margin: 0 30px; }
-@keyframes slide { to { transform: translateX(-30%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee-scroll 30s linear infinite; }
+.marquee-run { display: flex; align-items: center; min-width: 100vw; justify-content: space-around; }
+.marquee-item { display: inline-block; }
+.marquee-sep { color: var(--yellow); font-style: normal; }
+@keyframes marquee-scroll { to { transform: translateX(-50%); } }
 
 .collection { padding: 110px 7vw 120px; }
 .section-heading { display: grid; grid-template-columns: 1fr 330px; align-items: end; gap: 30px; margin-bottom: 60px; }
@@ -139,11 +141,14 @@ kbd { font: 10px "DM Mono"; padding: 4px 6px; border: 1px solid var(--line); bac
 .section-heading p { color: #67645d; line-height: 1.65; margin: 0 0 3px; }
 .tool-controls { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 14px 0; margin-bottom: 32px; }
 .filters { display: flex; flex-wrap: wrap; gap: 7px; }
-.filters button { border: 1px solid transparent; border-radius: 40px; background: transparent; padding: 9px 14px; font: 500 11px "DM Mono"; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.filters button:hover { border-color: var(--line); }
+.filters button { border: 1px solid transparent; border-radius: 40px; background: transparent; padding: 9px 14px; font: 500 11px "DM Mono"; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; position: relative; transition: color .18s, background .18s, border-color .18s, transform .18s; }
+.filters button:hover { border-color: var(--line); transform: translateY(-1px); }
 .filters button.active { background: var(--ink); color: white; }
-.filter-count { display: inline-grid; place-items: center; min-width: 22px; height: 17px; padding: 0 4px; border: 1px solid var(--line); font: 500 10px "DM Mono"; }
+.filter-count { display: inline-grid; place-items: center; min-width: 22px; height: 17px; padding: 0 4px; border: 1px solid var(--line); font: 500 10px "DM Mono"; transition: background .18s, color .18s, border-color .18s, transform .18s; }
+.filters button:hover .filter-count { background: var(--yellow); color: #151515; border-color: var(--yellow); transform: translateY(-1px); }
 .filters button.active .filter-count { background: var(--yellow); color: #151515; border-color: var(--yellow); }
+.filters button.active::after { content: ""; position: absolute; inset: -4px; border: 1px solid currentColor; border-radius: 40px; opacity: .3; animation: filter-ping 3.4s ease-out infinite; pointer-events: none; }
+@keyframes filter-ping { 0% { transform: scale(1); opacity: .35; } 70%, 100% { transform: scale(1.08); opacity: 0; } }
 .collection-search { width: 245px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--ink); padding: 8px 2px; }
 .collection-count { font: 500 11px "DM Mono"; color: var(--blue); white-space: nowrap; }
 .surprise-note { background: var(--yellow); border: 1px solid var(--ink); padding: 13px 16px; margin-bottom: 18px; font: 12px "DM Mono"; display: flex; justify-content: space-between; }
@@ -489,7 +494,8 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee div { animation: none; }
+  .marquee-track { animation: none; }
   .orbit-track { animation: none; }
+  .filters button.active::after { animation: none; }
   * { transition: none !important; }
 }
