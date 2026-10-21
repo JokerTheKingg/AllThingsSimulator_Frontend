@@ -139,17 +139,24 @@ kbd { font: 10px "DM Mono"; padding: 4px 6px; border: 1px solid var(--line); bac
 .section-heading p { color: #67645d; line-height: 1.65; margin: 0 0 3px; }
 .tool-controls { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 14px 0; margin-bottom: 32px; }
 .filters { display: flex; flex-wrap: wrap; gap: 7px; }
-.filters button { border: 1px solid transparent; border-radius: 40px; background: transparent; padding: 9px 14px; font: 500 11px "DM Mono"; cursor: pointer; }
+.filters button { border: 1px solid transparent; border-radius: 40px; background: transparent; padding: 9px 14px; font: 500 11px "DM Mono"; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .filters button:hover { border-color: var(--line); }
 .filters button.active { background: var(--ink); color: white; }
+.filter-count { display: inline-grid; place-items: center; min-width: 22px; height: 17px; padding: 0 4px; border: 1px solid var(--line); font: 500 10px "DM Mono"; }
+.filters button.active .filter-count { background: var(--yellow); color: #151515; border-color: var(--yellow); }
 .collection-search { width: 245px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--ink); padding: 8px 2px; }
+.collection-count { font: 500 11px "DM Mono"; color: var(--blue); white-space: nowrap; }
 .surprise-note { background: var(--yellow); border: 1px solid var(--ink); padding: 13px 16px; margin-bottom: 18px; font: 12px "DM Mono"; display: flex; justify-content: space-between; }
 .surprise-note button { border: 0; border-bottom: 1px solid; background: transparent; cursor: pointer; font: inherit; }
 
 .tool-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
-.tool-card { min-height: 410px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px; display: flex; flex-direction: column; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; background: var(--paper); }
-.tool-card:hover { transform: translate(-4px, -4px); z-index: 2; box-shadow: 8px 8px 0 var(--ink); }
+.tool-card { min-height: 410px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px; display: flex; flex-direction: column; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s, background-color .2s; background: var(--paper); cursor: pointer; }
+.tool-card:hover, .tool-card:has(.card-link:focus-visible) { transform: translate(-4px, -4px); z-index: 2; box-shadow: 8px 8px 0 var(--ink); }
+.card-link { position: absolute; inset: 0; z-index: 4; border: 0; background: transparent; cursor: pointer; }
+.card-link:focus-visible { outline: 3px solid var(--blue); outline-offset: -7px; }
 .card-topline { display: flex; justify-content: space-between; text-transform: uppercase; font: 400 9px "DM Mono"; letter-spacing: .05em; }
+.card-open-mark { position: absolute; right: 16px; top: 43px; width: 34px; height: 34px; border: 1px solid var(--ink); background: var(--paper); display: grid; place-items: center; font: 16px "DM Mono"; transition: color .2s, background .2s, transform .2s; z-index: 2; }
+.tool-card:hover .card-open-mark, .tool-card:has(.card-link:focus-visible) .card-open-mark { color: white; background: var(--blue); transform: translate(2px, -2px); }
 .tool-icon { width: 90px; height: 90px; margin: 42px auto 28px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; position: relative; }
 .tool-icon::after { content: ""; position: absolute; width: 104px; height: 40px; border: 1px solid currentColor; border-radius: 50%; transform: rotate(-30deg); }
 .tool-icon svg { width: 38px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
@@ -160,9 +167,10 @@ kbd { font: 10px "DM Mono"; padding: 4px 6px; border: 1px solid var(--line); bac
 .tool-meta { width: max-content; padding: 4px 7px; background: var(--ink); color: white; font: 400 8px "DM Mono"; margin-bottom: 12px; }
 .tool-card h3 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.04em; }
 .tool-card p { color: #65625c; font-size: 13px; line-height: 1.55; margin: 0 0 22px; }
-.open-tool { margin-top: auto; border: 0; border-top: 1px solid var(--ink); background: none; padding: 14px 0 0; text-align: left; display: flex; justify-content: space-between; font: 500 10px "DM Mono"; cursor: pointer; }
-.open-tool span { font-size: 16px; transition: transform .2s; }
-.tool-card:hover .open-tool span { transform: translate(3px, -3px); }
+.open-tool { margin: auto -18px -18px; border-top: 1px solid var(--ink); padding: 13px 18px; text-align: left; display: flex; justify-content: space-between; align-items: center; font: 500 9px "DM Mono"; transition: color .2s, background .2s; position: relative; z-index: 2; }
+.open-tool b { width: 27px; height: 27px; display: grid; place-items: center; font: 400 16px "DM Mono"; transition: transform .2s; }
+.tool-card:hover .open-tool, .tool-card:has(.card-link:focus-visible) .open-tool { color: white; background: var(--blue); }
+.tool-card:hover .open-tool b, .tool-card:has(.card-link:focus-visible) .open-tool b { transform: translate(3px, -3px); }
 .card-corner { position: absolute; right: 12px; top: 41px; font: 20px "DM Mono"; }
 .empty-state { border: 1px solid var(--ink); padding: 70px; text-align: center; }
 .empty-state > span { font: 10px "DM Mono"; color: var(--red); }
@@ -278,19 +286,23 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 }
 :root[data-theme="dark"] .tool-grid {
   border-color: #34383d;
-  background: #34383d;
-  gap: 1px;
+  background: transparent;
+  gap: 0;
 }
 :root[data-theme="dark"] .tool-card {
   background: #191c1f;
-  border: 0;
+  border-right-color: #34383d;
+  border-bottom-color: #34383d;
 }
-:root[data-theme="dark"] .tool-card:hover {
+:root[data-theme="dark"] .tool-card:hover,
+:root[data-theme="dark"] .tool-card:has(.card-link:focus-visible) {
   background: #1e2226;
   box-shadow: 8px 8px 0 #050607;
 }
-:root[data-theme="dark"] .card-topline,
-:root[data-theme="dark"] .card-corner { color: #858a8f; }
+:root[data-theme="dark"] .card-topline { color: #858a8f; }
+:root[data-theme="dark"] .card-open-mark { background: #191c1f; border-color: #555a60; }
+:root[data-theme="dark"] .tool-card:hover .card-open-mark,
+:root[data-theme="dark"] .tool-card:has(.card-link:focus-visible) .card-open-mark { color: white; background: var(--blue); border-color: var(--blue); }
 :root[data-theme="dark"] .tool-icon { border-color: #565b61; }
 :root[data-theme="dark"] .accent-red .tool-icon,
 :root[data-theme="dark"] .accent-yellow .tool-icon,
@@ -304,7 +316,8 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   color: #d7d4cc;
   border-color: #454a50;
 }
-:root[data-theme="dark"] .tool-card:hover .open-tool { color: var(--yellow); }
+:root[data-theme="dark"] .tool-card:hover .open-tool,
+:root[data-theme="dark"] .tool-card:has(.card-link:focus-visible) .open-tool { color: white; background: var(--blue); border-color: var(--blue); }
 :root[data-theme="dark"] .empty-state {
   background: #191c1f;
   border-color: #41464c;

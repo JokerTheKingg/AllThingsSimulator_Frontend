@@ -54,8 +54,8 @@ npm run format     # oxfmt
 index.html                  HTML-шелл: #root, підключення /src/main.tsx
 vite.config.ts              react + tailwind + alias @ -> src
 src/
-  main.tsx                  entrypoint, обгортає <BrowserRouter>
-  App.tsx                   layout + роути (майже нічого іншого)
+  main.tsx                  entrypoint: createBrowserRouter + RouterProvider
+  App.tsx                   layout: header, <Outlet/>, footer, <ScrollRestoration/>
   index.css                 дизайн-токени + усі стилі (єдиний css-файл)
   data/
     types.ts                тип Tool — єдине джерело правди по формі даних
@@ -69,7 +69,7 @@ src/
                             Randomizer, Footer, ThemeToggle, Icon
   pages/
     Home.tsx                головна: hero + каталог + рандомайзер
-    ToolPage.tsx            сторінка інструмента за :slug
+    ToolPage.tsx            сторінка інструмента за :slug + NotFound
   tools/                    реалізації інструментів
     registry.tsx            slug -> компонент (поки порожній)
 ```
@@ -175,8 +175,13 @@ GET /api/health         -> { "ok": true }
 
 ## Стан проєкту
 
-- Готово: дизайн (hero, каталог, картки, сторінка інструмента), роутер, каталог із
-  11 інструментів за узгодженим списком, клієнт API з fallback.
+- Готово: дизайн (hero, каталог, картки, сторінка інструмента), data router зі
+  вбудованим `<ScrollRestoration />` (скрол сам скидається нагороду при переході й
+  відновлюється при поверненні назад), каталог із 11 інструментів за узгодженим
+  списком, клієнт API з fallback.
+- Картка інструмента клікабельна цілоком (overlay `.card-link`), у правому верхньому
+  куті — значок `↗`, внизу — смуга «ВІДКРИТИ ІНСТРУМЕНТ». На hover вони стають синіми.
+  У фільтрах — лічильники («Усі інструменти 11», «3 / 11» біля пошуку).
 - Не зроблено: **жодного інструмента ще не реалізовано** — `tools/registry.tsx`
   порожній, усі сторінки показують стилізовану сцену «в роботі». Також: інтеграція
   з бекендом (контракт описаний вище, але бек ще не віддає `GET /api/tools`), деплой.

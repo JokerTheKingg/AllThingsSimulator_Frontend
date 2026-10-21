@@ -6,6 +6,11 @@ type FiltersProps = {
   onCategoryChange: (category: CategoryFilter) => void;
   query: string;
   onQueryChange: (value: string) => void;
+  /** Скільки інструментів у кожній категорії (без урахування пошуку). */
+  counts: Record<CategoryFilter, number>;
+  /** Скільки знайдено за поточним фільтром і пошуком, і скільки всього. */
+  found: number;
+  total: number;
 };
 
 export function Filters({
@@ -13,6 +18,9 @@ export function Filters({
   onCategoryChange,
   query,
   onQueryChange,
+  counts,
+  found,
+  total,
 }: FiltersProps) {
   return (
     <div className="tool-controls">
@@ -23,11 +31,15 @@ export function Filters({
             className={category === item ? "active" : ""}
             onClick={() => onCategoryChange(item)}
           >
-            {item}
+            <span>{item}</span>
+            <b className="filter-count">{counts[item]}</b>
           </button>
         ))}
       </div>
       <label className="collection-search">
+        <span className="collection-count">
+          {found} / {total}
+        </span>
         <SearchIcon />
         <input
           value={query}

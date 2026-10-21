@@ -1,11 +1,14 @@
-import { Route, Routes } from "react-router-dom";
+import { useState } from "react";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { useTheme } from "@/lib/useTheme";
-import { Home } from "@/pages/Home";
-import { ToolPage } from "@/pages/ToolPage";
-import { useState } from "react";
+
+export type LayoutContext = {
+  query: string;
+  onQueryChange: (value: string) => void;
+};
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -13,6 +16,9 @@ export default function App() {
 
   return (
     <div className="site-shell">
+      {/* Скидає скрол нагороду при переході й відновлює при поверненні назад. */}
+      <ScrollRestoration />
+
       <Header
         query={query}
         onQueryChange={setQuery}
@@ -20,10 +26,7 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <Routes>
-        <Route path="/" element={<Home query={query} onQueryChange={setQuery} />} />
-        <Route path="/tools/:slug" element={<ToolPage />} />
-      </Routes>
+      <Outlet context={{ query, onQueryChange: setQuery } satisfies LayoutContext} />
 
       <Footer />
     </div>

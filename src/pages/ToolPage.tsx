@@ -4,27 +4,29 @@ import { ToolIcon } from "@/components/Icon";
 import { useTools } from "@/lib/useTools";
 import { TOOL_COMPONENTS } from "@/tools/registry";
 
+export function NotFound() {
+  return (
+    <main className="tool-page">
+      <Link className="back-link" to="/">
+        ← Назад до колекції
+      </Link>
+      <div className="tool-placeholder">
+        <span>НЕ ЗНАЙДЕНО</span>
+        <h1>Такого інструмента тут немає.</h1>
+        <Link className="tool-btn" to="/">
+          До колекції
+        </Link>
+      </div>
+    </main>
+  );
+}
+
 export function ToolPage() {
   const { slug } = useParams();
   const { tools } = useTools();
   const tool = slug ? tools.find((item) => item.slug === slug) : undefined;
 
-  if (!tool) {
-    return (
-      <main className="tool-page">
-        <Link className="back-link" to="/">
-          ← Назад до колекції
-        </Link>
-        <div className="tool-placeholder">
-          <span>НЕ ЗНАЙДЕНО</span>
-          <h1>Такого інструмента тут немає.</h1>
-          <Link className="tool-btn" to="/">
-            До колекції
-          </Link>
-        </div>
-      </main>
-    );
-  }
+  if (!tool) return <NotFound />;
 
   const ToolComponent = TOOL_COMPONENTS[tool.slug];
 

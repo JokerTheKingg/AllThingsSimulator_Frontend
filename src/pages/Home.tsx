@@ -1,19 +1,17 @@
 import { useMemo, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 
 import { ALL_CATEGORIES, type CategoryFilter } from "@/data/categories";
 import { useTools } from "@/lib/useTools";
+import type { LayoutContext } from "@/App";
 import { Filters } from "@/components/Filters";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 // import { Randomizer } from "@/components/Randomizer";
 import { ToolGrid } from "@/components/ToolGrid";
 
-type HomeProps = {
-  query: string;
-  onQueryChange: (value: string) => void;
-};
-
-export function Home({ query, onQueryChange }: HomeProps) {
+export function Home() {
+  const { query, onQueryChange } = useOutletContext<LayoutContext>();
   const { tools } = useTools();
   const [category, setCategory] = useState<CategoryFilter>(ALL_CATEGORIES);
   const [surprise, setSurprise] = useState<string | null>(null);
@@ -29,6 +27,18 @@ export function Home({ query, onQueryChange }: HomeProps) {
           tool.category.toLowerCase().includes(search)),
     );
   }, [tools, category, query]);
+
+  const counts = useMemo(() => {
+    const result = {
+      [ALL_CATEGORIES]: tools.length,
+      "Щоденні інструменти": 0,
+      Симулятори: 0,
+      Експерименти: 0,
+      Випадкове: 0,
+    } as Record<CategoryFilter, number>;
+    for (const tool of tools) result[tool.category] += 1;
+    return result;
+  }, [tools]);
 
   const surpriseMe = () => {
     const pick = tools[Math.floor(Math.random() * tools.length)];
@@ -69,6 +79,9 @@ export function Home({ query, onQueryChange }: HomeProps) {
           onCategoryChange={setCategory}
           query={query}
           onQueryChange={onQueryChange}
+          counts={counts}
+          found={filteredTools.length}
+          total={tools.length}
         />
 
         {surprise && query === surprise && (
