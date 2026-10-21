@@ -5,18 +5,17 @@ export type ToolAccent = "red" | "blue" | "yellow" | "green";
 export type ToolStatus = "ready" | "planned";
 
 export type ToolIconName =
-  | "calculator"
-  | "timer"
   | "ruler"
   | "radar"
   | "gauge"
   | "thermometer"
-  | "metronome"
-  | "spark"
   | "radio"
   | "coin"
-  | "sound"
-  | "cloud";
+  | "oscilloscope"
+  | "crt"
+  | "cellular"
+  | "chaos"
+  | "sand";
 
 /**
  * Контракт інструмента. Бекенд має віддавати рівно ці поля —

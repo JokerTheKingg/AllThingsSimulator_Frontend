@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 
+import { ToolIcon } from "@/components/Icon";
 import { useTools } from "@/lib/useTools";
 import { TOOL_COMPONENTS } from "@/tools/registry";
 
@@ -45,14 +46,26 @@ export function ToolPage() {
       {ToolComponent ? (
         <ToolComponent tool={tool} />
       ) : (
-        <div className="tool-placeholder">
-          <span>В РОБОТІ</span>
-          <h2>Цей інструмент ще збирають.</h2>
-          <p>Повертайся пізніше — або обери щось готове з колекції.</p>
+        <section className={`tool-stage accent-${tool.accent}`}>
+          <div className="tool-stage-grid" aria-hidden="true" />
+          <div className="tool-icon">
+            <ToolIcon name={tool.icon} />
+          </div>
+          <div className="tool-stage-meta">
+            <span>СТАТУС</span>
+            <b>В РОБОТІ</b>
+          </div>
+          <div className="tool-stage-meta">
+            <span>ПОКАЗНИК</span>
+            <b>{tool.meta}</b>
+          </div>
+          <p className="tool-stage-note">
+            Прилад ще збирають. Повертайся пізніше — або обери щось інше з колекції.
+          </p>
           <Link className="tool-btn" to="/">
             До колекції
           </Link>
-        </div>
+        </section>
       )}
     </main>
   );

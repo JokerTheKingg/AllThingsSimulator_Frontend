@@ -1,16 +1,16 @@
 import type { ComponentType } from "react";
 
 import type { Tool } from "@/data/types";
-import { CalculatorTool } from "./calculator/CalculatorTool";
-import { TimerTool } from "./timer/TimerTool";
 
 export type ToolComponent = ComponentType<{ tool: Tool }>;
 
 /**
  * slug інструмента -> компонент.
- * Новий інструмент: створи src/tools/<slug>/<Name>Tool.tsx і додай рядок сюди.
+ *
+ * Поки тут порожньо: інструменти ще не реалізовані, сторінки показують
+ * стилізований екран «в роботі». Новий інструмент:
+ *   1) створи src/tools/<slug>/<Name>Tool.tsx
+ *   2) додай рядок у TOOL_COMPONENTS
+ *   3) додай об'єкт у src/data/tools.local.ts (slug має збігатися)
  */
-export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
-  timer: TimerTool,
-  calculator: CalculatorTool,
-};
+export const TOOL_COMPONENTS: Record<string, ToolComponent> = {};

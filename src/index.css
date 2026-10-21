@@ -352,14 +352,14 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 }
 :root[data-theme="dark"] .tool-btn.ghost { background: transparent; color: #f0ede6; border-color: #454a50; }
 :root[data-theme="dark"] .tool-note { color: #8e9295; }
-:root[data-theme="dark"] .progress-track { border-color: #454a50; background: #101214; }
-:root[data-theme="dark"] .tool-presets > span { color: #8e9295; }
-:root[data-theme="dark"] .preset-btn { border-color: #454a50; color: #d7d4cc; }
-:root[data-theme="dark"] .preset-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
-:root[data-theme="dark"] .calc-display { background: #050607; border-color: #454a50; }
-:root[data-theme="dark"] .calc-key { background: #191c1f; border-color: #454a50; color: #f0ede6; }
-:root[data-theme="dark"] .calc-key.operator { background: #23272b; }
-:root[data-theme="dark"] .calc-key:hover { background: var(--yellow); color: #101214; }
+:root[data-theme="dark"] .tool-stage {
+  background: #191c1f;
+  border-color: #454a50;
+  box-shadow: 10px 10px 0 #050607;
+}
+:root[data-theme="dark"] .tool-stage-grid { background-image: linear-gradient(#f0ede6 1px, transparent 1px), linear-gradient(90deg, #f0ede6 1px, transparent 1px); }
+:root[data-theme="dark"] .tool-stage-meta { border-color: #454a50; }
+:root[data-theme="dark"] .tool-stage-note { color: #a9a69e; }
 :root[data-theme="dark"] .tool-placeholder { border-color: #454a50; background: #191c1f; }
 
 @media (max-width: 1050px) {
@@ -438,25 +438,17 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 .tool-btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
 .tool-note { margin: 22px 0 0; font: 400 11px "DM Mono"; color: #8a8780; line-height: 1.6; }
 
-/* Таймер */
-.timer-display { font: 500 clamp(64px, 11vw, 130px) "DM Mono"; letter-spacing: -.09em; line-height: 1; }
-.progress-track { height: 10px; border: 1px solid var(--ink); margin-top: 20px; background: var(--paper); }
-.progress-fill { height: 100%; background: var(--red); transition: width .3s linear; }
-.tool-presets { display: flex; align-items: center; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
-.tool-presets > span { font: 500 10px "DM Mono"; letter-spacing: .1em; color: #8a8780; }
-.preset-btn { border: 1px solid var(--line); background: transparent; padding: 8px 12px; font: 500 10px "DM Mono"; cursor: pointer; }
-.preset-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
-
-/* Калькулятор */
-.calc-display { border: 1px solid var(--ink); background: var(--ink); color: white; padding: 20px 22px; font: 500 clamp(30px, 5vw, 46px) "DM Mono"; letter-spacing: -.04em; text-align: right; overflow: hidden; }
-.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-.calc-key { border: 1px solid var(--ink); background: var(--paper); padding: 18px 0; font: 500 16px "DM Mono"; cursor: pointer; transition: transform .12s, background .12s; }
-.calc-key:hover { background: var(--yellow); }
-.calc-key:active { transform: translate(1px, 1px); }
-.calc-key.operator { background: #ebe8e0; }
-.calc-key.equals { background: var(--blue); color: white; }
-.calc-key.equals:hover { background: var(--red); }
-.calc-key.clear { background: var(--red); color: white; }
+/* Сцена інструмента (поки без реалізації) */
+.tool-stage { position: relative; border: 1px solid var(--ink); background: var(--paper); padding: 34px; box-shadow: 10px 10px 0 var(--ink); max-width: 640px; overflow: hidden; }
+.tool-stage-grid { position: absolute; inset: 0; opacity: .12; background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px); background-size: 32px 32px; }
+.tool-stage > *:not(.tool-stage-grid) { position: relative; z-index: 1; }
+.tool-stage .tool-icon { width: 140px; height: 140px; margin: 0 0 28px; }
+.tool-stage .tool-icon::after { width: 164px; height: 64px; }
+.tool-stage .tool-icon svg { width: 58px; }
+.tool-stage-meta { display: flex; justify-content: space-between; align-items: end; gap: 20px; border-top: 1px solid var(--ink); padding: 11px 0; }
+.tool-stage-meta span { font: 400 8px "DM Mono"; letter-spacing: .1em; }
+.tool-stage-meta b { font: 500 14px "DM Mono"; text-align: right; }
+.tool-stage-note { margin: 24px 0 26px; color: #65625c; font-size: 13px; line-height: 1.6; max-width: 440px; }
 
 /* Заглушка «в роботі» */
 .tool-placeholder { border: 1px dashed var(--ink); padding: 60px 40px; text-align: center; max-width: 560px; }
@@ -469,11 +461,17 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   .tool-page-head { grid-template-columns: 1fr; gap: 26px; }
   .tool-page-badge { width: 96px; height: 96px; }
   .tool-panel { padding: 20px; box-shadow: 6px 6px 0 var(--ink); }
-  .calc-key { padding: 15px 0; font-size: 15px; }
+  .tool-stage { padding: 22px; box-shadow: 6px 6px 0 var(--ink); }
+  .tool-stage .tool-icon { width: 108px; height: 108px; }
+  .tool-stage .tool-icon::after { width: 126px; height: 50px; }
+  .tool-stage .tool-icon svg { width: 46px; }
 }
 
 @media (max-width: 520px) {
   .tool-placeholder { padding: 40px 20px; }
+  .tool-stage .tool-icon { width: 88px; height: 88px; }
+  .tool-stage .tool-icon::after { width: 102px; height: 40px; }
+  .tool-stage .tool-icon svg { width: 38px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,18 +3,6 @@ import type { ReactNode } from "react";
 import type { ToolIconName } from "@/data/types";
 
 const TOOL_PATHS: Record<ToolIconName, ReactNode> = {
-  calculator: (
-    <>
-      <rect x="5" y="3" width="14" height="18" rx="2" />
-      <path d="M8 7h8M8 11h1m3 0h1m3 0h.01M8 15h1m3 0h1m3 0h.01M8 18h5" />
-    </>
-  ),
-  timer: (
-    <>
-      <circle cx="12" cy="13" r="8" />
-      <path d="M12 9v5l3 2M9 2h6" />
-    </>
-  ),
   ruler: (
     <>
       <path d="m4 17 13-13 3 3L7 20l-3-3Z" />
@@ -40,18 +28,6 @@ const TOOL_PATHS: Record<ToolIconName, ReactNode> = {
       <path d="M12 8v9" />
     </>
   ),
-  metronome: (
-    <>
-      <path d="m8 3-3 18h14L16 3H8Z" />
-      <path d="m12 16 2-9M9 17h6" />
-    </>
-  ),
-  spark: (
-    <>
-      <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z" />
-      <path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" />
-    </>
-  ),
   radio: (
     <>
       <rect x="3" y="7" width="18" height="13" rx="2" />
@@ -65,13 +41,40 @@ const TOOL_PATHS: Record<ToolIconName, ReactNode> = {
       <path d="M9 8h4a3 3 0 0 1 0 6H9m3-6v10" />
     </>
   ),
-  sound: (
+  oscilloscope: (
     <>
-      <path d="M5 10v4h3l4 4V6L8 10H5Z" />
-      <path d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" />
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M6 12h3l2-5 3 10 2-5h2" />
     </>
   ),
-  cloud: <path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6.2 9 4.5 4.5 0 0 0 7 18Z" />,
+  crt: (
+    <>
+      <rect x="3" y="4" width="18" height="13" rx="2" />
+      <path d="M8 21h8M12 17v4M6 9h3l2 3 3-4 2 2h2" />
+    </>
+  ),
+  cellular: (
+    <>
+      <rect x="3" y="3" width="8" height="8" />
+      <rect x="13" y="3" width="8" height="8" />
+      <rect x="3" y="13" width="8" height="8" />
+      <rect x="13" y="13" width="8" height="8" />
+      <path d="M11 7h2M7 11v2M16 11v2M11 16h2" />
+    </>
+  ),
+  chaos: (
+    <>
+      <path d="M12 3c5 3 5 6 0 9s-5 6 0 9" />
+      <path d="M12 3c-5 3-5 6 0 9s5 6 0 9" />
+      <circle cx="12" cy="12" r="1.5" />
+    </>
+  ),
+  sand: (
+    <>
+      <path d="M4 4h16v16H4z" />
+      <path d="M8 7v2M13 6v2M18 8v2M6 13v2M11 12v2M16 14v2M9 17v2M14 18v2" />
+    </>
+  ),
 };
 
 export function ToolIcon({ name }: { name: ToolIconName }) {
