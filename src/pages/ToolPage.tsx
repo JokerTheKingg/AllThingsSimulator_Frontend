@@ -31,12 +31,12 @@ export function ToolPage() {
   const ToolComponent = TOOL_COMPONENTS[tool.slug];
 
   return (
-    <main className="tool-page">
+    <main className={`tool-page ${ToolComponent ? "tool-page-live" : ""}`}>
       <Link className="back-link" to="/">
         ← Назад до колекції
       </Link>
 
-      <header className="tool-page-head">
+      <header className={`tool-page-head ${ToolComponent ? "is-compact" : ""}`}>
         <div>
           <span className="section-number">ІНСТРУМЕНТ / {tool.category.toUpperCase()}</span>
           <h1>{tool.name}</h1>

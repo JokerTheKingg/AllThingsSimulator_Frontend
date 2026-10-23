@@ -1,16 +1,19 @@
 import type { ComponentType } from "react";
 
 import type { Tool } from "@/data/types";
+import { GeigerTool } from "./geiger/GeigerTool";
 
 export type ToolComponent = ComponentType<{ tool: Tool }>;
 
 /**
  * slug інструмента -> компонент.
  *
- * Поки тут порожньо: інструменти ще не реалізовані, сторінки показують
- * стилізований екран «в роботі». Новий інструмент:
+ * Сторінки без запису тут показують стилізований екран «в роботі».
+ * Новий інструмент:
  *   1) створи src/tools/<slug>/<Name>Tool.tsx
  *   2) додай рядок у TOOL_COMPONENTS
- *   3) додай об'єкт у src/data/tools.local.ts (slug має збігатися)
+ *   3) постав status: "ready" у src/data/tools.local.ts (slug має збігатися)
  */
-export const TOOL_COMPONENTS: Record<string, ToolComponent> = {};
+export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
+  geiger: GeigerTool,
+};

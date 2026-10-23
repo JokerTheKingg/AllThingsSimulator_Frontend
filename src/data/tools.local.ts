@@ -22,7 +22,7 @@ export const tools: Tool[] = [
     meta: "18 CPM",
     accent: "green",
     icon: "radar",
-    status: "planned",
+    status: "ready",
   },
   {
     slug: "ruler",
