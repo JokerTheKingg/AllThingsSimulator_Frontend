@@ -32,7 +32,7 @@ export const tools: Tool[] = [
     meta: "0—1000 ПКС",
     accent: "blue",
     icon: "ruler",
-    status: "planned",
+    status: "ready",
   },
   {
     slug: "barometer",
