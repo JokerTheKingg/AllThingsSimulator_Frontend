@@ -1038,6 +1038,212 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
     rgba(82, 117, 255, .14);
 }
 
+/* ===== Настільний барометр ===== */
+.barometer { display: grid; gap: 20px; --gmuted: #6e6a60; }
+:root[data-theme="dark"] .barometer { --gmuted: #a8aeb2; }
+
+.baro-readout {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px;
+  align-items: end; border: 1px solid var(--line); padding: 11px 13px 12px;
+}
+.baro-readout-main { display: grid; gap: 3px; min-width: 0; }
+.baro-readout-label {
+  font: 400 8.5px "DM Mono"; letter-spacing: .16em; color: var(--gmuted);
+}
+.baro-readout-value {
+  display: flex; align-items: baseline; gap: 7px;
+  font-family: "DM Mono"; font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 40px); line-height: 1; letter-spacing: -.03em;
+}
+.baro-readout-value i {
+  font: 400 10.5px "DM Mono"; font-style: normal; letter-spacing: .08em;
+  color: var(--gmuted);
+}
+.baro-readout-note { font-size: 11.5px; line-height: 1.45; color: var(--gmuted); }
+
+.baro-trend {
+  display: grid; justify-items: end; gap: 2px; text-align: right;
+  min-width: 136px; padding-left: 14px; border-left: 1px solid var(--line);
+}
+.baro-trend-arrow { font: 500 21px/1 "DM Mono"; }
+.baro-trend-label { font: 500 9.5px "DM Mono"; letter-spacing: .1em; }
+.baro-trend-delta { font: 400 10.5px "DM Mono"; color: var(--gmuted); }
+.baro-trend[data-trend="rising"] .baro-trend-arrow,
+.baro-trend[data-trend="rising"] .baro-trend-label { color: var(--green); }
+.baro-trend[data-trend="falling"] .baro-trend-arrow,
+.baro-trend[data-trend="falling"] .baro-trend-label { color: var(--red); }
+.baro-trend[data-trend="stable"] .baro-trend-arrow,
+.baro-trend[data-trend="stable"] .baro-trend-label { color: var(--ink); opacity: .72; }
+.baro-trend[data-trend="manual"] .baro-trend-arrow,
+.baro-trend[data-trend="manual"] .baro-trend-label { color: var(--blue); }
+
+.baro-note {
+  margin: 0; padding-left: 9px; border-left: 2px solid var(--line);
+  font-size: 12px; line-height: 1.55; color: var(--gmuted);
+}
+
+.baro-actions {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px;
+}
+.baro-actions .gbtn { width: 100%; }
+.baro-btn-ghost { background: transparent; color: var(--ink); }
+
+.baro-field { display: grid; gap: 4px; }
+.baro-field > span {
+  font: 400 9.5px "DM Mono"; letter-spacing: .08em; color: var(--gmuted);
+}
+.baro-field-box {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  border: 1px solid var(--ink);
+}
+.baro-field-box:focus-within { box-shadow: 0 0 0 2px var(--blue); }
+.baro-field-box input {
+  width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink);
+  padding: 6px 8px; font: 500 14px "DM Mono"; text-align: right;
+  -moz-appearance: textfield;
+}
+.baro-field-box input::-webkit-outer-spin-button,
+.baro-field-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.baro-field-box i {
+  padding: 0 8px; border-left: 1px solid var(--line);
+  font: 400 9px "DM Mono"; font-style: normal; letter-spacing: .04em;
+  color: var(--gmuted); white-space: nowrap;
+}
+
+.baro-tri { grid-template-columns: repeat(3, 1fr); }
+.baro-pair { grid-template-columns: repeat(2, 1fr); }
+
+.barometer button:focus-visible,
+.barometer input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.baro-field-box input:focus-visible { outline: none; }
+
+/* Прилад */
+.baro-device {
+  position: relative; width: 100%; max-width: 430px; margin: 0 auto;
+  background: linear-gradient(180deg, #efeade 0%, #e7e2d3 46%, #dcd6c5 100%);
+  border: 1px solid #1b1b1b; border-radius: 14px; padding: 14px 14px 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 16px 30px rgba(0, 0, 0, .2);
+  color: #1b1b1b;
+}
+.baro-device::before,
+.baro-device::after {
+  content: ""; position: absolute; top: 7px; width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ded8c8, #948d7d);
+  box-shadow: 0 0 0 1px #a9a291;
+}
+.baro-device::before { left: 7px; }
+.baro-device::after { right: 7px; }
+
+.baro-brand-row {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: 9px; margin: 0 0 12px; padding: 0 2px;
+}
+.baro-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid #1b1b1b; font: 500 8.5px "DM Mono"; letter-spacing: .04em;
+  background: radial-gradient(circle at 35% 30%, #ece5d2, #c6bca3);
+}
+.baro-brand { display: grid; gap: 1px; }
+.baro-brand b { font: 500 8.5px "DM Mono"; letter-spacing: .14em; }
+.baro-brand i {
+  font: 400 6.5px "DM Mono"; font-style: normal; letter-spacing: .12em; color: #6f6a5d;
+}
+.baro-serial { font: 400 6.5px "DM Mono"; letter-spacing: .1em; color: #6f6a5d; }
+
+.baro-case {
+  position: relative; width: min(100%, 352px); margin: 0 auto; aspect-ratio: 1;
+  border-radius: 50%; padding: 10px;
+  background: radial-gradient(circle at 32% 24%, #4a4038 0%, #29231e 48%, #14110e 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, .16),
+    inset 0 -7px 16px rgba(0, 0, 0, .55),
+    0 14px 22px rgba(0, 0, 0, .22);
+}
+.baro-bezel {
+  width: 100%; height: 100%; border-radius: 50%; padding: 9px;
+  background: conic-gradient(
+    from 210deg,
+    #8d7a53, #d8c391 16%, #8a764e 33%, #e6d5a8 50%,
+    #94815a 67%, #d9c795 83%, #8d7a53
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(46, 36, 20, .6),
+    0 0 0 1px rgba(0, 0, 0, .4),
+    inset 0 2px 5px rgba(255, 255, 255, .4);
+}
+.baro-glass {
+  position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #fbf7ec 0%, #f1ead9 58%, #ded5c0 100%);
+  box-shadow: inset 0 0 0 1px rgba(46, 36, 20, .35), inset 0 7px 20px rgba(0, 0, 0, .24);
+}
+.baro-glass svg { display: block; width: 100%; height: 100%; }
+.baro-glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 16%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 42%),
+    radial-gradient(ellipse at 78% 90%, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 50% 50%, transparent 60%, rgba(0, 0, 0, .13) 100%);
+}
+.baro-knob {
+  position: absolute; left: 50%; bottom: -8px; width: 34px; height: 17px;
+  transform: translateX(-50%); border: 1px solid #3a3020; border-top: 0;
+  border-radius: 0 0 9px 9px; background: linear-gradient(180deg, #cdb983, #7d6b45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 6px rgba(0, 0, 0, .3);
+}
+.baro-knob i {
+  position: absolute; left: 50%; top: 3px; width: 2px; height: 10px;
+  transform: translateX(-50%); background: rgba(58, 48, 32, .5);
+}
+
+/* Циферблат */
+.baro-face { fill: #f7f2e6; }
+.baro-hair { fill: none; stroke: #b9ae95; stroke-width: .8; }
+.baro-tick { stroke: #2a2721; stroke-width: 1; }
+.baro-tick.is-medium { stroke-width: 1.5; }
+.baro-tick.is-major { stroke-width: 2.4; }
+.baro-dial-num { font: 500 7.5px "DM Mono"; fill: #26231d; }
+.baro-dial-brand { font: 500 4.4px "DM Mono"; letter-spacing: .18em; fill: #6b6558; }
+.baro-dial-unit { font: 500 5.4px "DM Mono"; letter-spacing: .1em; fill: #26231d; }
+.baro-dial-sim { font: 500 3.6px "DM Mono"; letter-spacing: .22em; fill: #a8462c; }
+
+.baro-needle {
+  transform-box: view-box; transform-origin: 120px 124px;
+  transition: transform .45s cubic-bezier(.33, .9, .36, 1);
+}
+.baro-needle-tail { stroke: #3a352c; stroke-width: 1.6; stroke-linecap: round; }
+.baro-needle-blade { fill: #c0392b; }
+.baro-hub { fill: #2b2721; }
+.baro-hub-inner { fill: #ded6c2; }
+.baro-hub-dot { fill: #1b1b1b; }
+
+.baro-plate {
+  display: flex; justify-content: space-between; gap: 8px; margin-top: 10px;
+  padding-top: 7px; border-top: 1px dashed rgba(27, 27, 27, .35);
+  font: 400 6.5px "DM Mono"; letter-spacing: .1em; text-transform: uppercase;
+  color: #6f6a5d;
+}
+
+@media (max-width: 640px) {
+  .baro-readout { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .baro-trend {
+    display: flex; align-items: baseline; gap: 8px;
+    min-width: 0; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .baro-trend-arrow { font-size: 17px; }
+  .baro-readout-value { font-size: 30px; }
+  .baro-device { padding: 12px 12px 10px; }
+}
+
+@media (max-width: 420px) {
+  .baro-brand-row { grid-template-columns: auto 1fr; }
+  .baro-serial { display: none; }
+  .baro-case { padding: 8px; }
+  .baro-bezel { padding: 7px; }
+  .baro-plate { flex-wrap: wrap; gap: 6px 10px; }
+  .baro-readout-value { font-size: 27px; }
+}
+
 @media (max-width: 1050px) {
   .gtool-grid { grid-template-columns: minmax(0, 1fr); }
   .gpanel { box-shadow: 8px 8px 0 var(--ink); }

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
 import type { Tool } from "@/data/types";
+import { BarometerTool } from "./barometer/BarometerTool";
 import { GeigerTool } from "./geiger/GeigerTool";
 import { RulerTool } from "./ruler/RulerTool";
 
@@ -16,6 +17,7 @@ export type ToolComponent = ComponentType<{ tool: Tool }>;
  *   3) постав status: "ready" у src/data/tools.local.ts (slug має збігатися)
  */
 export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
+  barometer: BarometerTool,
   geiger: GeigerTool,
   ruler: RulerTool,
 };

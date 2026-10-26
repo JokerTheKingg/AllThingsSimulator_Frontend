@@ -42,7 +42,7 @@ export const tools: Tool[] = [
     meta: "1013 hPa",
     accent: "blue",
     icon: "gauge",
-    status: "planned",
+    status: "ready",
   },
   {
     slug: "thermo",
