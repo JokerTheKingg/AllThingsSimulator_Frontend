@@ -1244,6 +1244,225 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   .baro-readout-value { font-size: 27px; }
 }
 
+/* ===== Термометр ===== */
+.thermometer {
+  display: grid; gap: 20px; --gmuted: #6e6a60;
+  --zone-cold: #3f83cc; --zone-cool: #3aa0ab; --zone-comfy: #4a9d72;
+  --zone-warm: #d9a12b; --zone-hot: #e0523c;
+}
+:root[data-theme="dark"] .thermometer { --gmuted: #a8aeb2; }
+.thermometer [data-zone="cold"] { --zone: var(--zone-cold); }
+.thermometer [data-zone="cool"] { --zone: var(--zone-cool); }
+.thermometer [data-zone="comfy"] { --zone: var(--zone-comfy); }
+.thermometer [data-zone="warm"] { --zone: var(--zone-warm); }
+.thermometer [data-zone="hot"] { --zone: var(--zone-hot); }
+
+.thermo-readout {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px;
+  align-items: end; border: 1px solid var(--line); padding: 11px 13px 12px;
+}
+.thermo-readout-main { display: grid; gap: 3px; min-width: 0; }
+.thermo-readout-label {
+  font: 400 8.5px "DM Mono"; letter-spacing: .16em; color: var(--gmuted);
+}
+.thermo-readout-value {
+  display: flex; align-items: baseline; gap: 7px;
+  font-family: "DM Mono"; font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 40px); line-height: 1; letter-spacing: -.03em;
+}
+.thermo-readout-value i {
+  font: 400 10.5px "DM Mono"; font-style: normal; letter-spacing: .08em;
+  color: var(--gmuted);
+}
+.thermo-readout-note { font-size: 11.5px; line-height: 1.45; color: var(--gmuted); }
+
+.thermo-trend {
+  display: grid; justify-items: end; gap: 2px; text-align: right;
+  min-width: 148px; padding-left: 14px; border-left: 1px solid var(--line);
+}
+.thermo-trend-arrow { font: 500 21px/1 "DM Mono"; }
+.thermo-trend-label { font: 500 9.5px "DM Mono"; letter-spacing: .1em; }
+.thermo-trend-delta { font: 400 10.5px "DM Mono"; color: var(--gmuted); }
+.thermo-trend[data-trend="rising"] .thermo-trend-arrow,
+.thermo-trend[data-trend="rising"] .thermo-trend-label { color: var(--red); }
+.thermo-trend[data-trend="falling"] .thermo-trend-arrow,
+.thermo-trend[data-trend="falling"] .thermo-trend-label { color: var(--blue); }
+.thermo-trend[data-trend="stable"] .thermo-trend-arrow,
+.thermo-trend[data-trend="stable"] .thermo-trend-label { color: var(--ink); opacity: .72; }
+.thermo-trend[data-trend="manual"] .thermo-trend-arrow,
+.thermo-trend[data-trend="manual"] .thermo-trend-label { color: var(--blue); }
+
+.thermo-status {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px;
+  margin: 0; padding-left: 9px; border-left: 2px solid var(--zone, var(--line));
+  font-size: 12px; line-height: 1.55; color: var(--gmuted);
+}
+.thermo-status i {
+  width: 7px; height: 7px; border-radius: 50%; align-self: center;
+  background: var(--zone, var(--gmuted));
+}
+.thermo-status b {
+  font: 500 9px "DM Mono"; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink);
+}
+
+.thermo-actions {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px;
+}
+.thermo-actions .gbtn { width: 100%; }
+.thermo-btn-ghost { background: transparent; color: var(--ink); }
+
+.thermo-field { display: grid; gap: 4px; }
+.thermo-field > span {
+  font: 400 9.5px "DM Mono"; letter-spacing: .08em; color: var(--gmuted);
+}
+.thermo-field-box {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  border: 1px solid var(--ink);
+}
+.thermo-field-box:focus-within { box-shadow: 0 0 0 2px var(--blue); }
+.thermo-field-box input {
+  width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink);
+  padding: 6px 8px; font: 500 14px "DM Mono"; text-align: right;
+  -moz-appearance: textfield;
+}
+.thermo-field-box input::-webkit-outer-spin-button,
+.thermo-field-box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.thermo-field-box i {
+  padding: 0 8px; border-left: 1px solid var(--line);
+  font: 400 9px "DM Mono"; font-style: normal; letter-spacing: .04em;
+  color: var(--gmuted); white-space: nowrap;
+}
+
+.thermo-pair { grid-template-columns: repeat(2, 1fr); }
+.thermo-tri { grid-template-columns: repeat(3, 1fr); }
+
+.thermometer button:focus-visible,
+.thermometer input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.thermo-field-box input:focus-visible { outline: none; }
+
+/* Прилад */
+.thermo-device {
+  position: relative; width: 100%; max-width: 372px; margin: 0 auto;
+  background: linear-gradient(180deg, #efeade 0%, #e7e2d3 52%, #dcd6c5 100%);
+  border: 1px solid #1b1b1b; border-radius: 14px; padding: 14px 14px 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 16px 30px rgba(0, 0, 0, .2);
+  color: #1b1b1b;
+}
+.thermo-device::before,
+.thermo-device::after {
+  content: ""; position: absolute; top: 7px; width: 7px; height: 7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ded8c8, #948d7d);
+  box-shadow: 0 0 0 1px #a9a291;
+}
+.thermo-device::before { left: 7px; }
+.thermo-device::after { right: 7px; }
+
+.thermo-brand-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: 9px; margin: 0 0 9px; padding: 0 2px;
+}
+.thermo-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid #1b1b1b; font: 500 8.5px "DM Mono"; letter-spacing: .04em;
+  background: radial-gradient(circle at 35% 30%, #ece5d2, #c6bca3);
+}
+.thermo-brand { display: grid; gap: 1px; min-width: 0; }
+.thermo-brand b { font: 500 8.5px "DM Mono"; letter-spacing: .14em; }
+.thermo-brand i {
+  font: 400 6.5px "DM Mono"; font-style: normal; letter-spacing: .12em; color: #6f6a5d;
+}
+.thermo-live {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 500 7px "DM Mono"; letter-spacing: .12em; color: #6f6a5d;
+  border: 1px solid rgba(27, 27, 27, .28); padding: 3px 6px;
+}
+.thermo-live i { width: 5px; height: 5px; border-radius: 50%; background: #9c9687; }
+.thermo-live[data-live="true"] { color: #2f6b48; border-color: rgba(47, 107, 72, .45); }
+.thermo-live[data-live="true"] i { background: #3f9d64; animation: thermo-live 1.6s ease-in-out infinite; }
+
+.thermo-glass { padding: 2px 0 0; }
+.thermo-glass svg { display: block; width: 100%; height: auto; }
+
+.thermo-bulb-bg { fill: #f4eedb; stroke: #c4bca7; stroke-width: .8; }
+.thermo-tube-bg { stroke: #d3ccb9; stroke-width: .8; }
+.thermo-tube-frame { fill: none; stroke: #4d483d; stroke-width: 1.4; }
+.thermo-sheen { stroke: rgba(255, 255, 255, .82); stroke-width: 2.2; stroke-linecap: round; }
+.thermo-sheen.is-soft { stroke-width: 1.4; opacity: .5; }
+.thermo-bulb-ring { fill: none; stroke: #4d483d; stroke-width: 1.4; }
+.thermo-bulb-shine { pointer-events: none; }
+
+.thermo-liquid { transition: transform .6s cubic-bezier(.33, .9, .36, 1); }
+.thermo-liquid rect, .thermo-liquid ellipse,
+.thermo-liquid-bulb { fill: var(--zone, var(--zone-comfy)); }
+.thermo-liquid-bulb { transition: fill .45s ease; }
+.thermo-liquid ellipse { opacity: .92; }
+
+.thermo-zone-strip { opacity: .82; }
+.thermo-zone-frame { fill: none; stroke: rgba(27, 27, 27, .35); stroke-width: .7; }
+.thermo-zone-marker {
+  transition: transform .6s cubic-bezier(.33, .9, .36, 1);
+  fill: #3a362e;
+}
+
+.thermo-tick { stroke: #4a453a; stroke-width: .8; }
+.thermo-tick.is-medium { stroke-width: 1.1; }
+.thermo-tick.is-major { stroke-width: 1.6; }
+.thermo-num { font: 500 7.5px "DM Mono"; fill: #26231d; }
+.thermo-unit-badge { font: 500 9px "DM Mono"; letter-spacing: .06em; fill: #26231d; }
+.thermo-scale-brand { font: 500 5.2px "DM Mono"; letter-spacing: .14em; fill: #6b6558; }
+.thermo-brand-vert { font: 500 5px "DM Mono"; letter-spacing: .22em; fill: #8b8577; }
+
+.thermo-zones {
+  display: flex; justify-content: space-between; gap: 4px;
+  margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(27, 27, 27, .35);
+}
+.thermo-zones span {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 400 7.5px "DM Mono"; letter-spacing: .07em; color: #6f6a5d;
+}
+.thermo-zones i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--zone);
+  opacity: .5;
+}
+.thermo-zones span[data-active="true"] { color: #1b1b1b; font-weight: 500; }
+.thermo-zones span[data-active="true"] i {
+  opacity: 1; box-shadow: 0 0 0 2px rgba(27, 27, 27, .12);
+}
+
+.thermo-plate {
+  display: flex; justify-content: space-between; gap: 8px; margin-top: 9px;
+  padding-top: 7px; border-top: 1px dashed rgba(27, 27, 27, .35);
+  font: 400 7.5px "DM Mono"; letter-spacing: .1em; text-transform: uppercase;
+  color: #6f6a5d;
+}
+
+@keyframes thermo-live { 0%, 100% { opacity: 1; } 50% { opacity: .32; } }
+
+@media (max-width: 640px) {
+  .thermo-readout { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .thermo-trend {
+    display: flex; align-items: baseline; gap: 8px;
+    min-width: 0; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .thermo-trend-arrow { font-size: 17px; }
+  .thermo-readout-value { font-size: 30px; }
+  .thermo-device { padding: 12px 12px 10px; }
+}
+
+@media (max-width: 420px) {
+  .thermo-brand-row { grid-template-columns: auto minmax(0, 1fr); }
+  .thermo-brand i { display: none; }
+  .thermo-live { grid-column: 2; justify-self: end; margin-top: 2px; }
+  .thermo-readout-value { font-size: 27px; }
+  .thermo-zones {
+    display: grid; grid-template-columns: repeat(3, max-content);
+    justify-content: start; column-gap: 12px; row-gap: 5px;
+  }
+  .thermo-plate { flex-wrap: wrap; gap: 6px 10px; }
+}
+
 @media (max-width: 1050px) {
   .gtool-grid { grid-template-columns: minmax(0, 1fr); }
   .gpanel { box-shadow: 8px 8px 0 var(--ink); }

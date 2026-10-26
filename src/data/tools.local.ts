@@ -49,10 +49,10 @@ export const tools: Tool[] = [
     name: "Термометр",
     category: "Симулятори",
     description: "Рухайся від арктичного холоду до тривожної лабораторної спеки.",
-    meta: "21.4°C",
+    meta: "22.0 °C",
     accent: "red",
     icon: "thermometer",
-    status: "planned",
+    status: "ready",
   },
   {
     slug: "radio",
