@@ -19,12 +19,7 @@ export default function App() {
       {/* Скидає скрол нагороду при переході й відновлює при поверненні назад. */}
       <ScrollRestoration />
 
-      <Header
-        query={query}
-        onQueryChange={setQuery}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+      <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <Outlet context={{ query, onQueryChange: setQuery } satisfies LayoutContext} />
 

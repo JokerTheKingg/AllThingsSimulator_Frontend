@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
 
-import { SearchIcon } from "./Icon";
-
 type ThemeToggleProps = {
   theme: "light" | "dark";
   onToggle: () => void;
@@ -21,13 +19,11 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
 }
 
 type HeaderProps = {
-  query: string;
-  onQueryChange: (value: string) => void;
   theme: "light" | "dark";
   onToggleTheme: () => void;
 };
 
-export function Header({ query, onQueryChange, theme, onToggleTheme }: HeaderProps) {
+export function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
     <header className="topbar">
       <Link className="brand" to="/" aria-label="All Things Simulator — головна">
@@ -48,16 +44,6 @@ export function Header({ query, onQueryChange, theme, onToggleTheme }: HeaderPro
         <Link to="/#footer">Нотатки</Link>
       </nav>
       <div className="header-actions">
-        <label className="header-search">
-          <SearchIcon />
-          <input
-            value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
-            placeholder="Знайти щось..."
-            aria-label="Пошук інструментів"
-          />
-          {/* <kbd>⌘ K</kbd> --hotkey(i hate that symbol -> ⌘ just trash)*/}
-        </label>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </div>
     </header>

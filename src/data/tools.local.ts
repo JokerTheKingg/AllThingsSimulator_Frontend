@@ -9,9 +9,8 @@ import type { Tool } from "./types";
  * і як зразок для сіду на стороні бекенда.
  *
  * Узгоджений список (слідкуємо йому, нові не додаємо без домовленості):
- * лічильник Гейгера, піксельна лінійка, барометр, термометр, радіо, монетка,
- * осцилограф, CRT / Glitch Lab, клітинні автомати, генератор візуального хаосу,
- * falling sand.
+ * лічильник Гейгера, піксельна лінійка, барометр, термометр, компас, радіо, монетка,
+ * осцилограф, CRT / Glitch Lab, клітинні автомати, falling sand.
  */
 export const tools: Tool[] = [
   {
@@ -55,8 +54,18 @@ export const tools: Tool[] = [
     status: "ready",
   },
   {
+    slug: "compass",
+    name: "Компас",
+    category: "Щоденні інструменти",
+    description: "Тримай курс на північ, яка існує лише на цьому екрані.",
+    meta: "0—359°",
+    accent: "blue",
+    icon: "compass",
+    status: "planned",
+  },
+  {
     slug: "radio",
-    name: "Крихітне радіо",
+    name: "Радіо",
     category: "Випадкове",
     description: "Крути ручку між вигаданими станціями, що мовлять нізвідки.",
     meta: "88.7 FM",
@@ -102,16 +111,6 @@ export const tools: Tool[] = [
     meta: "RULE 110",
     accent: "red",
     icon: "cellular",
-    status: "planned",
-  },
-  {
-    slug: "chaos",
-    name: "Генератор візуального хаосу",
-    category: "Експерименти",
-    description: "Малює візерунки, які ніхто не замовляв і не може повторити.",
-    meta: "SEED 0x00",
-    accent: "blue",
-    icon: "chaos",
     status: "planned",
   },
   {

@@ -28,6 +28,12 @@ const TOOL_PATHS: Record<ToolIconName, ReactNode> = {
       <path d="M12 8v9" />
     </>
   ),
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.5 8.5 13.3 13.3 8.5 15.5l2.2-4.8 4.8-2.2Z" />
+    </>
+  ),
   radio: (
     <>
       <rect x="3" y="7" width="18" height="13" rx="2" />
@@ -60,13 +66,6 @@ const TOOL_PATHS: Record<ToolIconName, ReactNode> = {
       <rect x="3" y="13" width="8" height="8" />
       <rect x="13" y="13" width="8" height="8" />
       <path d="M11 7h2M7 11v2M16 11v2M11 16h2" />
-    </>
-  ),
-  chaos: (
-    <>
-      <path d="M12 3c5 3 5 6 0 9s-5 6 0 9" />
-      <path d="M12 3c-5 3-5 6 0 9s5 6 0 9" />
-      <circle cx="12" cy="12" r="1.5" />
     </>
   ),
   sand: (

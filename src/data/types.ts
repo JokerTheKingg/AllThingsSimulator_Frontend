@@ -9,12 +9,12 @@ export type ToolIconName =
   | "radar"
   | "gauge"
   | "thermometer"
+  | "compass"
   | "radio"
   | "coin"
   | "oscilloscope"
   | "crt"
   | "cellular"
-  | "chaos"
   | "sand";
 
 /**
