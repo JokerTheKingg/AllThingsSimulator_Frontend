@@ -1445,6 +1445,145 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   .thermo-plate { flex-wrap: wrap; gap: 6px 10px; }
 }
 
+/* ===== Компас ===== */
+.compass { display: grid; gap: 20px; --gmuted: #6e6a60; }
+:root[data-theme="dark"] .compass { --gmuted: #a8aeb2; }
+
+.compass-readout {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px;
+  align-items: end; border: 1px solid var(--line); padding: 11px 13px 12px;
+}
+.compass-readout-main { display: grid; gap: 3px; min-width: 0; }
+.compass-readout-label {
+  font: 400 8.5px "DM Mono"; letter-spacing: .16em; color: var(--gmuted);
+}
+.compass-readout-value {
+  display: flex; align-items: baseline; gap: 4px;
+  font-family: "DM Mono"; font-weight: 500;
+  font-size: clamp(30px, 6vw, 44px); line-height: .95; letter-spacing: -.02em;
+}
+.compass-readout-value i { font-style: normal; font-size: .45em; color: var(--gmuted); }
+.compass-readout-note {
+  font: 400 11px "DM Mono"; letter-spacing: .04em; color: var(--gmuted);
+}
+
+.compass-side {
+  display: grid; gap: 3px; justify-items: end; text-align: right;
+  padding-left: 16px; border-left: 1px solid var(--line); min-width: 116px;
+}
+.compass-side-label { font: 400 8px "DM Mono"; letter-spacing: .14em; color: var(--gmuted); }
+.compass-side-value { font: 500 21px "DM Mono"; line-height: 1; }
+.compass-side-value i { font-style: normal; font-size: .55em; color: var(--gmuted); }
+.compass-side-note { font: 400 10.5px "DM Mono"; color: var(--gmuted); }
+
+.compass-status {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  margin: 0; font: 400 10.5px "DM Mono"; color: var(--gmuted);
+}
+.compass-status i {
+  width: 7px; height: 7px; border-radius: 50%; align-self: center;
+  background: var(--yellow); box-shadow: 0 0 0 3px rgba(217, 161, 43, .18);
+}
+.compass-status[data-aligned="true"] i {
+  background: var(--green); box-shadow: 0 0 0 3px rgba(74, 157, 114, .2);
+}
+.compass-status b { font-weight: 500; color: var(--ink); }
+.compass-status span { flex: 1 1 160px; }
+
+.compass-device { display: grid; gap: 10px; padding: 12px 12px 10px; }
+.compass-brand-row {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center; gap: 8px;
+  font: 400 9px "DM Mono"; letter-spacing: .14em; color: #6b675c;
+}
+.compass-brand { font-weight: 500; letter-spacing: .2em; color: #1b1b1b; }
+.compass-brand-row i { width: 1px; height: 12px; background: #b3ac99; }
+.compass-brand-name { letter-spacing: .28em; }
+.compass-live {
+  justify-self: end; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 8px; letter-spacing: .16em; color: #6b675c;
+}
+.compass-live::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: #4a9d72; animation: compass-live 2.4s ease-in-out infinite;
+}
+.compass-live[data-dragging="true"]::before { background: #c0392b; animation: none; }
+@keyframes compass-live { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+
+.compass-dial { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+.compass-dial svg {
+  display: block; width: 100%; height: auto; touch-action: none;
+  cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.compass-dial.is-dragging svg { cursor: grabbing; }
+
+.compass-case,
+.compass-bezel {
+  transform-box: view-box; transform-origin: 50% 50%;
+  transition: transform .55s cubic-bezier(.22, .61, .36, 1);
+}
+.compass-dial.is-dragging .compass-case,
+.compass-dial.is-dragging .compass-bezel { transition: none; }
+
+.compass-needle {
+  transform-box: view-box; transform-origin: 50% 50%;
+  animation: compass-sway 7s ease-in-out infinite;
+}
+@keyframes compass-sway {
+  0%, 100% { transform: rotate(-.9deg); }
+  50% { transform: rotate(.9deg); }
+}
+
+.compass-num { font: 500 9.5px "DM Mono"; fill: #4a463c; letter-spacing: .02em; }
+.compass-card { font: 500 9px "DM Mono"; fill: #5b563f; letter-spacing: .08em; }
+.compass-card.is-main { font-size: 15px; fill: #2c2a22; letter-spacing: .02em; }
+.compass-card.is-north { fill: #b23a2e; }
+.compass-lubber line { stroke: #c0392b; stroke-width: 2.4; }
+.compass-lubber path { fill: #c0392b; }
+
+.compass-plate {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  border-top: 1px solid #c4bda9; padding-top: 8px;
+  font: 400 8px "DM Mono"; letter-spacing: .12em; text-transform: uppercase; color: #6b675c;
+}
+.compass-plate span { display: inline-flex; align-items: center; gap: 5px; }
+.compass-plate-dot { width: 7px; height: 7px; border-radius: 50%; }
+.compass-plate-dot[data-tone="north"] { background: #c0392b; }
+.compass-plate-dot[data-tone="target"] { background: #f4eeda; box-shadow: 0 0 0 1px #2b2f31; }
+.compass-plate-value {
+  margin-left: auto; font-weight: 500; font-size: 11px;
+  letter-spacing: .06em; color: #1b1b1b;
+}
+
+.compass-quad { grid-template-columns: repeat(4, 1fr); }
+.compass-actions { display: grid; }
+
+@media (max-width: 640px) {
+  .compass-readout { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .compass-side {
+    display: flex; align-items: baseline; gap: 8px;
+    justify-items: start; text-align: left; min-width: 0;
+    padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line);
+  }
+  .compass-side-label { display: none; }
+  .compass-side-note { margin-left: auto; }
+  .compass-readout-value { font-size: 32px; }
+  .compass-device { padding: 10px 10px 9px; }
+}
+
+@media (max-width: 420px) {
+  .compass-brand-row { grid-template-columns: auto auto minmax(0, 1fr); }
+  .compass-live { grid-column: 3; justify-self: end; }
+  .compass-readout-value { font-size: 28px; }
+  .compass-plate { gap: 5px 10px; }
+  .compass-plate-value { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-needle { animation: none; }
+  .compass-live::before { animation: none; }
+}
+
 @media (max-width: 1050px) {
   .gtool-grid { grid-template-columns: minmax(0, 1fr); }
   .gpanel { box-shadow: 8px 8px 0 var(--ink); }

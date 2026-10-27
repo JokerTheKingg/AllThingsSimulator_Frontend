@@ -61,7 +61,7 @@ export const tools: Tool[] = [
     meta: "0—359°",
     accent: "blue",
     icon: "compass",
-    status: "planned",
+    status: "ready",
   },
   {
     slug: "radio",
