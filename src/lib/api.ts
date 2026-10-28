@@ -3,7 +3,7 @@ import type { Tool } from "@/data/types";
 /**
  * Базовий URL бекенда. Без VITE_API_URL фронт працює на локальному каталозі.
  */
-const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+export const API_BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
 
 export function hasBackend(): boolean {
   return API_BASE !== "";

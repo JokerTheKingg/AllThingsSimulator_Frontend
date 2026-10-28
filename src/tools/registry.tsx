@@ -4,6 +4,7 @@ import type { Tool } from "@/data/types";
 import { BarometerTool } from "./barometer/BarometerTool";
 import { CompassTool } from "./compass/CompassTool";
 import { GeigerTool } from "./geiger/GeigerTool";
+import { RadioTool } from "./radio/RadioTool";
 import { RulerTool } from "./ruler/RulerTool";
 import { ThermoTool } from "./thermo/ThermoTool";
 
@@ -22,6 +23,7 @@ export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
   barometer: BarometerTool,
   compass: CompassTool,
   geiger: GeigerTool,
+  radio: RadioTool,
   ruler: RulerTool,
   thermo: ThermoTool,
 };

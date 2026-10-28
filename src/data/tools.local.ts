@@ -67,11 +67,11 @@ export const tools: Tool[] = [
     slug: "radio",
     name: "Радіо",
     category: "Випадкове",
-    description: "Крути ручку між вигаданими станціями, що мовлять нізвідки.",
+    description: "Справжній приймач для справжніх потоків: лови ефір, поки не зник сигнал.",
     meta: "88.7 FM",
     accent: "green",
     icon: "radio",
-    status: "planned",
+    status: "ready",
   },
   {
     slug: "coin",
