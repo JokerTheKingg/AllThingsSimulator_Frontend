@@ -75,13 +75,13 @@ export const tools: Tool[] = [
   },
   {
     slug: "coin",
-    name: "Монетка делюкс",
+    name: "Монетка Делюкс",
     category: "Випадкове",
     description: "Приймай важливі рішення з абсолютно зайвим кінематографічним напруженням.",
     meta: "50 / 50",
     accent: "yellow",
     icon: "coin",
-    status: "planned",
+    status: "ready",
   },
   {
     slug: "oscilloscope",

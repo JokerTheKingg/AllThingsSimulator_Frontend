@@ -1863,6 +1863,238 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   .radio-live[data-state="playing"] { animation: none; }
 }
 
+/* ===== Монетка Делюкс ===== */
+.coin { display: grid; gap: 20px; --gmuted: #6e6a60; }
+:root[data-theme="dark"] .coin { --gmuted: #a8aeb2; }
+
+.coin-device { display: grid; gap: 12px; }
+
+/* Сцена: темний стіл, м'яке світло згори, перспектива */
+.coin-stage {
+  position: relative; overflow: hidden;
+  height: clamp(380px, 52vh, 470px);
+  border: 1px solid var(--ink);
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+  background:
+    radial-gradient(ellipse 64% 44% at 50% 74%, rgba(243, 204, 66, .12), transparent 72%),
+    radial-gradient(ellipse 92% 74% at 50% 28%, #303436 0%, #1b1d1f 56%, #0f1012 100%);
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, .62),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  --coin-d: clamp(156px, 21vw, 200px);
+  --coin-t: calc(var(--coin-d) * .085);
+}
+
+.coin-floor {
+  position: absolute; left: 0; right: 0; top: 78%; bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .38), rgba(0, 0, 0, .72));
+}
+.coin-floor::before {
+  content: ""; position: absolute; top: 0; left: 5%; right: 5%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent);
+}
+
+.coin-shadow {
+  position: absolute; left: 50%; top: 78%;
+  width: calc(var(--coin-d) * .82); height: calc(var(--coin-d) * .17);
+  margin-left: calc(var(--coin-d) * -.41);
+  margin-top: calc(var(--coin-d) * -.085);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .78), rgba(0, 0, 0, .3) 56%, transparent 74%);
+  filter: blur(4px);
+}
+
+/* Каркас: статичний нахил + ледь помітне дихання сцени */
+.coin-rig {
+  position: absolute; left: 50%; top: 78%;
+  width: var(--coin-d); height: var(--coin-d);
+  margin-left: calc(var(--coin-d) / -2);
+  margin-top: calc(var(--coin-d) * -1);
+  transform-style: preserve-3d;
+  transform: rotateY(-15deg) rotateX(1.5deg);
+  animation: coin-idle 7s ease-in-out infinite;
+}
+.coin-flyer,
+.coin-tilt {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+}
+.coin-rotor {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* Грані монети */
+.coin-face {
+  position: absolute; inset: 0; border-radius: 50%;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 34% 22%, #fff6d4 0%, #f4dc95 13%, #dbb45c 32%, #bd9134 56%, #926d1d 80%, #6d4e10 100%);
+  box-shadow:
+    inset 0 0 0 calc(var(--coin-t) * .55) rgba(122, 88, 16, .5),
+    inset 0 0 0 calc(var(--coin-t) * .9) rgba(255, 241, 194, .3),
+    inset 0 calc(var(--coin-t) * -.6) calc(var(--coin-t) * 1.5) rgba(58, 38, 2, .5);
+  color: #4a3208;
+}
+.coin-face::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .45), transparent 42%),
+    radial-gradient(circle at 76% 84%, rgba(255, 255, 255, .18), transparent 40%),
+    repeating-conic-gradient(from 8deg, rgba(255, 255, 255, .07) 0deg 1.6deg, rgba(90, 62, 4, .07) 1.6deg 3.2deg);
+}
+.coin-face-front { transform: translateZ(calc(var(--coin-t) / 2)); }
+.coin-face-back { transform: rotateX(180deg) translateZ(calc(var(--coin-t) / 2)); }
+
+.coin-face-ring {
+  position: absolute; inset: 8%; border-radius: 50%;
+  border: 1px solid rgba(92, 62, 6, .5);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 244, 202, .18),
+    0 0 0 3px rgba(255, 244, 202, .12);
+}
+.coin-legend {
+  position: absolute; top: 17%; left: 0; right: 0; text-align: center;
+  font: 500 calc(var(--coin-d) * .036) "DM Mono";
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(74, 50, 6, .78);
+  text-shadow: 0 1px 0 rgba(255, 248, 220, .55);
+}
+.coin-emblem {
+  position: absolute; top: 27%; left: 29%; width: 42%; height: 42%;
+  filter: drop-shadow(0 1px 1px rgba(58, 38, 2, .45));
+}
+.coin-numeral {
+  position: absolute; top: 27%; left: 0; right: 0; text-align: center;
+  font: 700 calc(var(--coin-d) * .24)/1 "Manrope";
+  color: #4a3208;
+  text-shadow:
+    0 1px 0 rgba(255, 248, 220, .6),
+    0 -1px 1px rgba(58, 38, 2, .5);
+}
+.coin-word {
+  position: absolute; left: 0; right: 0; bottom: 16%;
+  display: grid; gap: 1px; justify-items: center;
+  font: 700 calc(var(--coin-d) * .072) "Manrope";
+  letter-spacing: .14em; text-transform: uppercase;
+  text-shadow:
+    0 1px 0 rgba(255, 248, 220, .6),
+    0 -1px 1px rgba(58, 38, 2, .5);
+}
+.coin-word i {
+  font: 400 calc(var(--coin-d) * .032) "DM Mono"; font-style: normal;
+  letter-spacing: .22em; opacity: .68;
+}
+
+/* Ребро: 64 вузькі стінки по колу */
+.coin-rim { position: absolute; inset: 0; transform-style: preserve-3d; }
+.coin-rim i {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--coin-d) * .052); height: var(--coin-t);
+  margin-left: calc(var(--coin-d) * -.026);
+  margin-top: calc(var(--coin-t) / -2);
+}
+
+/* Пульт результату */
+.coin-console {
+  display: grid; grid-template-columns: minmax(0, 1fr) 218px;
+  gap: 10px; align-items: stretch;
+}
+.coin-result {
+  position: relative; overflow: hidden;
+  border: 1px solid #0a0b0c; background: linear-gradient(180deg, #1d2022, #121416);
+  color: #f2ecdb; padding: 10px 16px 11px;
+  display: grid; gap: 1px; align-content: center; min-height: 76px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+.coin-result::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+  background: repeating-linear-gradient(180deg, #f2ecdb 0 1px, transparent 1px 4px);
+}
+.coin-result-label {
+  font: 400 10px "DM Mono"; letter-spacing: .18em; color: rgba(242, 236, 219, .72);
+}
+.coin-result-value {
+  font: 700 clamp(24px, 3.4vw, 32px)/1.05 "Manrope";
+  letter-spacing: -.02em; color: #f3cc42;
+}
+.coin-result[data-face="none"] .coin-result-value { color: rgba(242, 236, 219, .5); }
+.coin-result-note {
+  font: 400 10.5px/1.4 "DM Mono"; color: rgba(242, 236, 219, .74);
+  margin-top: 2px;
+}
+.coin-result[data-phase="result"] { animation: coin-result-in .5s cubic-bezier(.2, .8, .3, 1); }
+.coin-result[data-phase="result"] .coin-result-value { animation: coin-value-in .5s cubic-bezier(.2, .8, .3, 1); }
+
+.coin-toss {
+  position: relative; display: grid; place-items: center; gap: 7px;
+  border: 1px solid var(--ink); background: var(--yellow); color: #151515;
+  padding: 12px 16px; cursor: pointer; text-align: center;
+  font: 700 11.5px "Manrope"; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.coin-toss:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.coin-toss:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.coin-toss:disabled {
+  cursor: progress; background: #d6d0bd; color: #4a463c;
+  box-shadow: 3px 3px 0 var(--ink); transform: none;
+}
+.coin-toss-glyph {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid #151515;
+  background: radial-gradient(circle at 34% 28%, #fff6d4, #e2bf62 46%, #a9812a 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 246, 214, .5);
+}
+.coin-toss:disabled .coin-toss-glyph { animation: coin-glyph-spin 1.1s linear infinite; }
+
+/* Історія кидків */
+.coin-history {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; max-height: 208px; overflow-y: auto;
+  border: 1px solid var(--line);
+}
+.coin-history li {
+  display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px;
+  padding: 6px 8px; border-bottom: 1px solid var(--line);
+  font: 400 10.5px "DM Mono";
+}
+.coin-history li:last-child { border-bottom: 0; }
+.coin-history-num { font-size: 8.5px; letter-spacing: .06em; color: var(--gmuted); }
+.coin-history li b { font-weight: 500; }
+.coin-history li[data-face="heads"] b { color: #96700f; }
+.coin-history-time { font-size: 8.5px; color: var(--gmuted); }
+:root[data-theme="dark"] .coin-history li[data-face="heads"] b { color: var(--yellow); }
+
+.coin button:focus-visible,
+.coin input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+@keyframes coin-idle {
+  0%, 100% { transform: rotateY(-16.5deg) rotateX(2deg); }
+  50% { transform: rotateY(-12deg) rotateX(.5deg); }
+}
+@keyframes coin-glyph-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes coin-result-in {
+  from { box-shadow: inset 0 0 0 999px rgba(243, 204, 66, .3); }
+  to { box-shadow: inset 0 0 0 999px rgba(243, 204, 66, 0); }
+}
+@keyframes coin-value-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coin-rig { animation: none; transform: rotateY(-15deg); }
+  .coin-toss:disabled .coin-toss-glyph { animation: none; }
+  .coin-result[data-phase="result"],
+  .coin-result[data-phase="result"] .coin-result-value { animation: none; }
+}
+
 @media (max-width: 1050px) {
   .gtool-grid { grid-template-columns: minmax(0, 1fr); }
   .gpanel { box-shadow: 8px 8px 0 var(--ink); }
@@ -1890,6 +2122,10 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   .radio-volume { margin-left: 0; width: 100%; }
   .radio-volume input { flex: 1; width: auto; }
   .radio-list { max-height: min(38vh, 320px); }
+  .coin-stage { height: clamp(330px, 46vh, 400px); --coin-d: clamp(138px, 38vw, 168px); }
+  .coin-console { grid-template-columns: minmax(0, 1fr); }
+  .coin-toss { padding: 11px 14px; }
+  .coin-history { max-height: 184px; }
 }
 
 @media (max-width: 420px) {
@@ -1912,6 +2148,13 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   .radio-plate span:nth-child(2) { display: none; }
   .radio-item-text b { font-size: 10.5px; }
   .radio-error { flex-direction: column; align-items: stretch; }
+  .coin-stage { height: 330px; --coin-d: clamp(128px, 42vw, 148px); }
+  .coin-result { min-height: 68px; padding: 9px 12px 10px; }
+  .coin-result-value { font-size: 24px; }
+  .coin-result-note { font-size: 10px; }
+  .coin-toss { font-size: 11px; box-shadow: 4px 4px 0 var(--ink); }
+  .coin-toss:hover:not(:disabled) { box-shadow: 5px 5px 0 var(--ink); }
+  .coin-history li { grid-template-columns: 36px 1fr auto; padding: 5px 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

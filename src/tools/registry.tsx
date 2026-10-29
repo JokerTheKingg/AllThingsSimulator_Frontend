@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 import type { Tool } from "@/data/types";
 import { BarometerTool } from "./barometer/BarometerTool";
+import { CoinTool } from "./coin/CoinTool";
 import { CompassTool } from "./compass/CompassTool";
 import { GeigerTool } from "./geiger/GeigerTool";
 import { RadioTool } from "./radio/RadioTool";
@@ -21,6 +22,7 @@ export type ToolComponent = ComponentType<{ tool: Tool }>;
  */
 export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
   barometer: BarometerTool,
+  coin: CoinTool,
   compass: CompassTool,
   geiger: GeigerTool,
   radio: RadioTool,
