@@ -1933,9 +1933,8 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   background:
     radial-gradient(circle at 34% 22%, #fff6d4 0%, #f4dc95 13%, #dbb45c 32%, #bd9134 56%, #926d1d 80%, #6d4e10 100%);
   box-shadow:
-    inset 0 0 0 calc(var(--coin-t) * .55) rgba(122, 88, 16, .5),
-    inset 0 0 0 calc(var(--coin-t) * .9) rgba(255, 241, 194, .3),
-    inset 0 calc(var(--coin-t) * -.6) calc(var(--coin-t) * 1.5) rgba(58, 38, 2, .5);
+    inset 0 calc(var(--coin-t) * -.55) calc(var(--coin-t) * 1.4) rgba(58, 38, 2, .42),
+    inset 0 0 calc(var(--coin-d) * .045) rgba(72, 48, 4, .38);
   color: #4a3208;
 }
 .coin-face::after {
@@ -1943,17 +1942,25 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   background:
     radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .45), transparent 42%),
     radial-gradient(circle at 76% 84%, rgba(255, 255, 255, .18), transparent 40%),
-    repeating-conic-gradient(from 8deg, rgba(255, 255, 255, .07) 0deg 1.6deg, rgba(90, 62, 4, .07) 1.6deg 3.2deg);
+    conic-gradient(from 12deg,
+      rgba(255, 255, 255, .11) 0deg,
+      rgba(120, 86, 12, .10) 90deg,
+      rgba(255, 255, 255, .12) 180deg,
+      rgba(120, 86, 12, .10) 270deg,
+      rgba(255, 255, 255, .11) 360deg);
 }
 .coin-face-front { transform: translateZ(calc(var(--coin-t) / 2)); }
 .coin-face-back { transform: rotateX(180deg) translateZ(calc(var(--coin-t) / 2)); }
 
+/* Кільце — не border на 3D-площині: 1px-обвід растеризувався в пунктир,
+   а товстий (≥2px) у ::after — теж, тільки грубіше. Канавка малюється
+   виключно м'якими inset-тінями: різкого краю нема — нема що зубчастити. */
 .coin-face-ring {
   position: absolute; inset: 8%; border-radius: 50%;
-  border: 1px solid rgba(92, 62, 6, .5);
+  border: 0;
   box-shadow:
-    inset 0 0 0 3px rgba(255, 244, 202, .18),
-    0 0 0 3px rgba(255, 244, 202, .12);
+    inset 0 0 calc(var(--coin-d) * .012) calc(var(--coin-d) * .009) rgba(92, 62, 6, .26),
+    inset 0 0 calc(var(--coin-d) * .012) calc(var(--coin-d) * .022) rgba(255, 244, 202, .15);
 }
 .coin-legend {
   position: absolute; top: 17%; left: 0; right: 0; text-align: center;
@@ -1988,13 +1995,18 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   letter-spacing: .22em; opacity: .68;
 }
 
-/* Ребро: 64 вузькі стінки по колу */
+/* Ребро: 256 вузьких стінок по колу. Стінка рівно по товщині монетки й на
+   1 px усередині радіуса (див. `buildRim()`), тому зовнішній край грані
+   перекриває шов. Ширша стінка перекриває сусідні — щілин між ними нема.
+   Раніше стінка була на 2 px вища за товщину й виступала за грань: контур
+   ребра виходив горбистий, а на силуеті — «драбинка». */
 .coin-rim { position: absolute; inset: 0; transform-style: preserve-3d; }
 .coin-rim i {
   position: absolute; left: 50%; top: 50%;
-  width: calc(var(--coin-d) * .052); height: var(--coin-t);
-  margin-left: calc(var(--coin-d) * -.026);
-  margin-top: calc(var(--coin-t) / -2);
+  width: calc(var(--coin-d) * .028);
+  height: var(--coin-t);
+  margin-left: calc(var(--coin-d) * -.014);
+  margin-top: calc(var(--coin-t) * -.5);
 }
 
 /* Пульт результату */

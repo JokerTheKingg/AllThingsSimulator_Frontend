@@ -80,8 +80,8 @@ export function CoinTool() {
           <CoinDevice coin={coin} />
 
           <p className="gdisclaimer">
-            Результат визначає Math.random() у браузері: монетка не має пам'яті й не
-            підкручує серію. Орел і решка рівноймовірні — 50 / 50.
+            Результат визначає crypto.getRandomValues() у браузері: монетка не має
+            пам'яті й не підкручує серію. Орел і решка рівноймовірні — 50 / 50.
           </p>
         </section>
 

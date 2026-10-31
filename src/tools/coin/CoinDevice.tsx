@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { faceLabel, IMPACT_AT } from "./useCoin";
 import type { CoinController } from "./useCoin";
 
-const RIM_COUNT = 64;
+const RIM_COUNT = 256;
 
 type RimSegment = {
   transform: string;
@@ -11,25 +11,49 @@ type RimSegment = {
 };
 
 /**
- * Ребро монетки — 64 вузькі смужки, повернуті навколо осі Z.
+ * Ребро монетки — 256 вузьких стінок, повернутих навколо осі Z.
  *
- * Кожна смужка спершу стає на край кола (`translateY`), а потім
+ * Кожна стінка спершу стає на край кола (`translateY`), а потім
  * повертається на 90° навколо X — так плоский прямокутник перетворюється
- * на стінку циліндра завтовшки з монетку. Світло розкладене по колу, тому
- * ребро блищить нерівномірно, як справжній метал.
+ * на стінку циліндра завтовшки з монетку. Ширина береться з хорди кола
+ * (плюс невелике перекриття), щоб між стінками не просвічував темний фон.
+ *
+ * Градієнт по глибині — фаска: темний тил → світлий гребінь → тінь → тон
+ * грані. Напрямок критичний: після `rotateX(90deg)` стінка дивиться на
+ * глядача своїм низом, тож `0%` градієнта — це **задній** край (глибина
+ * всередину монетки), а `100%` — передній, що межує з гранню. Симетричний і
+ * «світлий-зверху» градієнти ставили темний край до грані, і на стику
+ * виходила темна смуга. Останній стоп — рівно тон широкої грані (`#6d4e10`),
+ * тому перехід у площину не видно.
+ * Усі стопи непрозорі: напівпрозорий градієнт у зоні перекриття стінок
+ * додавався б сам до себе.
+ *
+ * Стінка стоїть на 1 px усередині кола: так її зовнішній край не виходить за
+ * грань, і згладжений край грані перекриває шов. Раніше шов ховали висотою
+ * `+2px` — це давало горбистий контур і «драбинку» на силуеті.
  */
 function buildRim(): RimSegment[] {
   return Array.from({ length: RIM_COUNT }, (_, index) => {
     const angle = (index / RIM_COUNT) * 360;
-    const light = Math.cos((angle * Math.PI) / 180 + 0.7);
-    const base = 46 + light * 24;
-    const top = Math.min(88, base + 17);
-    const bottom = Math.max(16, base - 18);
+    // −1…1: наскільки стінка повернута до світла.
+    const light = Math.cos(((angle - 18) * Math.PI) / 180);
+    const front = Math.max(0, light);
+    const hue = 41 + light * 3;
+    // Тло фаски й гребінь мають різну насиченість, інакше метал виглядає
+    // пласким; легка варіація по колу тримає об'єм.
+    const sat = 58 + front * 8;
+    const satBevel = 68 + front * 4;
+    const back = 22 + light * 3;
+    const bevel = 60 + front * 4;
+    const shade = 34 + light * 3;
     return {
-      transform: `rotateZ(${angle}deg) translateY(calc(var(--coin-d) / -2)) rotateX(90deg)`,
+      transform: `rotateZ(${angle}deg) translateY(calc(var(--coin-d) / -2 + 1px)) rotateX(90deg)`,
       background:
-        `linear-gradient(180deg, hsl(45 40% ${top.toFixed(1)}%) 0%, ` +
-        `hsl(39 34% ${base.toFixed(1)}%) 48%, hsl(32 30% ${bottom.toFixed(1)}%) 100%)`,
+        `linear-gradient(180deg, ` +
+        `hsl(${hue.toFixed(1)} ${sat.toFixed(1)}% ${back.toFixed(1)}%) 0%, ` +
+        `hsl(${hue.toFixed(1)} ${satBevel.toFixed(1)}% ${bevel.toFixed(1)}%) 46%, ` +
+        `hsl(${hue.toFixed(1)} ${sat.toFixed(1)}% ${shade.toFixed(1)}%) 82%, ` +
+        `#6d4e10 100%)`,
     };
   });
 }
@@ -85,28 +109,53 @@ export function CoinDevice({ coin }: { coin: CoinController }) {
             easing: "cubic-bezier(.18,.9,.42,1)",
           },
           {
-            offset: 0.84,
+            offset: 0.915,
             transform: "translateY(-8.5%) scale(1.008)",
             easing: "cubic-bezier(.4,0,.7,.5)",
           },
-          { offset: 0.9, transform: "translateY(0%) scale(1)", easing: "cubic-bezier(.2,.8,.4,1)" },
+          { offset: 0.95, transform: "translateY(0%) scale(1)", easing: "cubic-bezier(.2,.8,.4,1)" },
           {
-            offset: 0.945,
+            offset: 0.975,
             transform: "translateY(-2.4%) scale(1)",
             easing: "cubic-bezier(.4,0,.7,.5)",
           },
           { offset: 1, transform: "translateY(0%) scale(1)" },
         ];
 
+    // Обертання: короткий розгін, рівний хід, коротке гальмування.
+    // Довгий плавний «вибіг» наприкінці давав змогу прочитати бік монетки
+    // ще до удару об стіл, тому гальмування зібране в останні 10 %.
+    const delta = spin.to - spin.from;
+    const rotorFrames: Keyframe[] = reduced
+      ? [
+          { offset: 0, transform: `rotateX(${spin.from}deg)` },
+          { offset: 1, transform: `rotateX(${spin.to}deg)` },
+        ]
+      : [
+          {
+            offset: 0,
+            transform: `rotateX(${spin.from}deg)`,
+            easing: "cubic-bezier(.42,0,.85,.5)",
+          },
+          {
+            offset: 0.16,
+            transform: `rotateX(${spin.from + delta * 0.14}deg)`,
+            easing: "linear",
+          },
+          {
+            offset: 0.9,
+            transform: `rotateX(${spin.from + delta * 0.94}deg)`,
+            easing: "cubic-bezier(.25,.55,.4,1)",
+          },
+          { offset: 1, transform: `rotateX(${spin.to}deg)` },
+        ];
+
     const animations: Animation[] = [
-      rotor.animate(
-        [{ transform: `rotateX(${spin.from}deg)` }, { transform: `rotateX(${spin.to}deg)` }],
-        {
-          duration: flight,
-          easing: reduced ? "ease-in-out" : "cubic-bezier(.22,.52,.34,1)",
-          fill: "forwards",
-        },
-      ),
+      rotor.animate(rotorFrames, {
+        duration: flight,
+        easing: reduced ? "ease-in-out" : "linear",
+        fill: "forwards",
+      }),
       flyer.animate(flyerFrames, { duration: spin.duration, easing: "linear", fill: "forwards" }),
       shadow.animate(
         [

@@ -96,7 +96,23 @@ export type CoinStats = {
 const REDUCED_DURATION = 900;
 const REDUCED_TURNS = 2;
 /** На цій частці тривалості монетка торкається столу. */
-export const IMPACT_AT = 0.78;
+export const IMPACT_AT = 0.86;
+
+/**
+ * Чесний кидок: один біт із криптографічного генератора.
+ *
+ * `Math.random()` теж статистично рівний, але CSPRNG прибирає будь-які
+ * сумніви в перекосі: 2^32 парне, тож молодший біт рівноймовірний.
+ * Fallback — для середовищ без `crypto` (старий Safari, тести).
+ */
+function flipFace(): CoinFace {
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const buffer = new Uint32Array(1);
+    crypto.getRandomValues(buffer);
+    return (buffer[0] & 1) === 0 ? "heads" : "tails";
+  }
+  return Math.random() < 0.5 ? "heads" : "tails";
+}
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined" || !window.matchMedia) return false;
@@ -139,7 +155,7 @@ export function useCoin() {
     const turns = reduced ? REDUCED_TURNS : pace.turns;
 
     // Результат фіксується до анімації — далі він лише показується.
-    const outcome: CoinFace = Math.random() < 0.5 ? "heads" : "tails";
+    const outcome: CoinFace = flipFace();
     const from = angleRef.current;
     const to = nextAngle(from, outcome, turns);
     angleRef.current = to;
@@ -184,10 +200,10 @@ export function useCoin() {
       timers.push(
         window.setTimeout(() => {
           audio().bounce(1);
-        }, duration * 0.9),
+        }, duration * 0.945),
         window.setTimeout(() => {
           audio().bounce(0.55);
-        }, duration * 0.985),
+        }, duration * 0.99),
       );
     }
 
