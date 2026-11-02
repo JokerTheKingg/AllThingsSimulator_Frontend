@@ -22,7 +22,7 @@ export function Footer() {
         <a href="mailto:hello@example.com">Запропонувати штуку</a>
       </div>
       <div className="footer-bottom">
-        <span>СТВОРЕНО З ЦІКАВОСТІ / 2026</span>
+        <span></span> {/*тут колись була якась дурня але без цего спана надпис СТАН СИСТЕМИ... буде зліва а не зправа це просто костиль*/}
         <span>
           СТАН СИСТЕМИ: <i /> НАПЕВНО НОРМАЛЬНИЙ
         </span>
