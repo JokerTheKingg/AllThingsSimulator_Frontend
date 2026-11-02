@@ -5,6 +5,7 @@ import { BarometerTool } from "./barometer/BarometerTool";
 import { CoinTool } from "./coin/CoinTool";
 import { CompassTool } from "./compass/CompassTool";
 import { GeigerTool } from "./geiger/GeigerTool";
+import { OscilloscopeTool } from "./oscilloscope/OscilloscopeTool";
 import { RadioTool } from "./radio/RadioTool";
 import { RulerTool } from "./ruler/RulerTool";
 import { ThermoTool } from "./thermo/ThermoTool";
@@ -25,6 +26,7 @@ export const TOOL_COMPONENTS: Record<string, ToolComponent> = {
   coin: CoinTool,
   compass: CompassTool,
   geiger: GeigerTool,
+  oscilloscope: OscilloscopeTool,
   radio: RadioTool,
   ruler: RulerTool,
   thermo: ThermoTool,

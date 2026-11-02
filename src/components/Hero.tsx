@@ -14,7 +14,7 @@ export function Hero({ onSurprise }: { onSurprise: () => void }) {
     <section className="hero" id="about">
       <div className="hero-copy">
         <div className="eyebrow">
-          <span>●</span> ЗБІРНИК ДИВНИХ ІНСТРУМЕНТІВ З ІНТЕРНЕТУ
+          <span>●</span> КОЛЕКЦІЯ ІНТЕРАКТИВНИХ ІНСТРУМЕНТІВ
         </div>
         <h1>
           Корисні речі.
@@ -25,7 +25,7 @@ export function Hero({ onSurprise }: { onSurprise: () => void }) {
         </h1>
         <p>
           Колекція інтерактивних інструментів, маленьких симуляцій і браузерних механізмів, що
-          постійно зростає. Без входу. Без інструкцій.
+          постійно зростає.
         </p>
         <div className="hero-actions">
           <a className="primary-button" href="#toolbox">

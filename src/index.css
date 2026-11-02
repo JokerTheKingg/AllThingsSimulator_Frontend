@@ -2179,3 +2179,110 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
   .glcd-warm { animation: none !important; }
   * { transition: none !important; }
 }
+
+/* ===== Осцилограф ===== */
+.oscilloscope { display: grid; gap: 20px; --gmuted: #6e6a60; }
+:root[data-theme="dark"] .oscilloscope { --gmuted: #a8aeb2; }
+
+.osc-device { max-width: 520px; }
+
+.osc-case {
+  display: grid; gap: 8px; padding: 10px 10px 8px;
+  background: linear-gradient(180deg, #24282a, #141719);
+  border: 1px solid #0a0b0c; border-radius: 10px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6), inset 0 -1px 0 rgba(255, 255, 255, .07);
+}
+
+.osc-screen {
+  position: relative; width: 100%; aspect-ratio: 10 / 8; overflow: hidden;
+  border: 1px solid #050807; border-radius: 6px; background: #060d0b;
+  box-shadow: inset 0 0 0 1px rgba(99, 242, 179, .07), inset 0 0 28px rgba(0, 0, 0, .85);
+}
+.osc-screen canvas { display: block; width: 100%; height: 100%; }
+
+.osc-ch {
+  position: absolute; top: 7px; left: 8px; padding: 2px 4px; pointer-events: none;
+  border: 1px solid rgba(99, 242, 179, .28);
+  font: 500 8px "DM Mono"; letter-spacing: .14em; color: rgba(99, 242, 179, .75);
+}
+
+.osc-run {
+  position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; cursor: pointer;
+  border: 1px solid rgba(99, 242, 179, .45); background: rgba(6, 13, 11, .78);
+  font: 500 8.5px "DM Mono"; letter-spacing: .16em; color: rgba(99, 242, 179, .85);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.osc-run:hover { background: rgba(99, 242, 179, .16); }
+.osc-run[data-on="true"] {
+  background: rgba(99, 242, 179, .9); border-color: #63f2b3; color: #06231a;
+}
+
+.osc-tags {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px;
+  font: 400 8px "DM Mono"; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(231, 226, 211, .62);
+}
+
+.osc-readout {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px;
+  align-items: end; border: 1px solid var(--line); padding: 11px 13px 12px;
+}
+.osc-readout-main { display: grid; gap: 3px; min-width: 0; }
+.osc-readout-label {
+  font: 400 8.5px "DM Mono"; letter-spacing: .16em; color: var(--gmuted);
+}
+.osc-readout-value {
+  display: flex; align-items: baseline; gap: 7px;
+  font-family: "DM Mono"; font-weight: 500; font-variant-numeric: tabular-nums;
+  font-size: clamp(30px, 4.4vw, 40px); line-height: 1; letter-spacing: -.03em;
+}
+.osc-readout-value i {
+  font: 400 10.5px "DM Mono"; font-style: normal; letter-spacing: .08em;
+  color: var(--gmuted);
+}
+.osc-readout-note { font-size: 11.5px; line-height: 1.45; color: var(--gmuted); }
+
+.osc-readout-side {
+  display: grid; gap: 5px; min-width: 148px; padding-left: 14px;
+  border-left: 1px solid var(--line); text-align: right; justify-items: end;
+}
+.osc-readout-side div { display: grid; gap: 1px; justify-items: end; }
+.osc-readout-side span {
+  font: 400 8px "DM Mono"; letter-spacing: .12em; color: var(--gmuted);
+}
+.osc-readout-side b { font: 500 11.5px "DM Mono"; }
+
+.osc-metrics { border-color: var(--line); }
+
+.osc-time { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+
+.osc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.osc-btn-ghost { background: transparent; }
+.osc-btn-ghost:hover:not(:disabled) { background: var(--paper); }
+
+.oscilloscope button:focus-visible,
+.oscilloscope input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .osc-readout { grid-template-columns: minmax(0, 1fr); gap: 9px; align-items: start; }
+  .osc-readout-side {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0;
+    padding: 9px 0 0; border-left: 0; border-top: 1px solid var(--line);
+    text-align: left; justify-items: start;
+  }
+  .osc-readout-side div { justify-items: start; }
+  .osc-readout-value { font-size: 30px; }
+  .osc-device { padding: 12px 12px 10px; }
+  .osc-metrics { min-width: 0; }
+}
+
+@media (max-width: 420px) {
+  .osc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .osc-readout-value { font-size: 26px; }
+  .osc-readout-side { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .osc-readout-side div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  }
+  .osc-actions { grid-template-columns: minmax(0, 1fr); }
+  .osc-tags { font-size: 7px; }
+}
