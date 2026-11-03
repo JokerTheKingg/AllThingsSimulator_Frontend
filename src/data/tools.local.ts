@@ -9,8 +9,7 @@ import type { Tool } from "./types";
  * і як зразок для сіду на стороні бекенда.
  *
  * Узгоджений список (слідкуємо йому, нові не додаємо без домовленості):
- * лічильник Гейгера, піксельна лінійка, барометр, термометр, компас, радіо, монетка,
- * осцилограф, CRT / Glitch Lab, клітинні автомати, falling sand.
+ * лічильник Гейгера, піксельна лінійка, барометр, термометр, компас, радіо, монетка, осцилограф
  */
 export const tools: Tool[] = [
   {
@@ -93,6 +92,8 @@ export const tools: Tool[] = [
     icon: "oscilloscope",
     status: "ready",
   },
+  
+/* gavno ne potribne + nema chasu chei kal robutu
   {
     slug: "crt",
     name: "CRT / Glitch Lab",
@@ -123,4 +124,6 @@ export const tools: Tool[] = [
     icon: "sand",
     status: "planned",
   },
+*/
+
 ];

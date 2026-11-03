@@ -822,9 +822,9 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 
 :root[data-theme="dark"] .gbench,
 :root[data-theme="dark"] .gpanel {
-  background: #191c1f; border-color: #454a50; box-shadow: 10px 10px 0 #050607;
+  background: #262b31; border-color: #6a717a; box-shadow: 10px 10px 0 #050607;
 }
-:root[data-theme="dark"] .ghint { background: #191c1f; border-color: #454a50; box-shadow: 6px 6px 0 #050607; }
+:root[data-theme="dark"] .ghint { background: #262b31; border-color: #6a717a; box-shadow: 6px 6px 0 #050607; }
 :root[data-theme="dark"] .ghistory { border-color: #2b2e32; }
 :root[data-theme="dark"] .gchip { border-color: #454a50; }
 
