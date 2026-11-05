@@ -76,6 +76,7 @@ export type OscReadout = {
   voltScaleText: string;
   voltScale: number;
   cyclesText: string;
+  cyclesShortText: string;
 };
 
 export type OscController = {
@@ -96,6 +97,11 @@ export type OscController = {
   reset: () => void;
   /** Прилад реєструє свою функцію малювання; цикл кличе її щокадру. */
   bindFrame: (draw: (() => void) | null) => void;
+  /**
+   * Вузол для миттєвої напруги: значення пишеться щокадру напряму в DOM,
+   * щоб не ре-рендерити React 60 разів на секунду.
+   */
+  bindVoltage: (node: HTMLSpanElement | null) => void;
 };
 
 /** Один період будь-якої форми: cycles — довільне число обертів фази. */
@@ -150,12 +156,16 @@ function formatWindow(ms: number) {
 }
 
 export function formatVoltage(volts: number) {
-  const sign = volts < 0 ? "−" : "+";
-  return `${sign}${Math.abs(volts).toFixed(2)}`;
+  // −0.00 виглядає як помилка, тому близькі до нуля значення показуємо як +0.00.
+  const value = Math.abs(volts) < 0.005 ? 0 : volts;
+  const sign = value < 0 ? "−" : "+";
+  return `${sign}${Math.abs(value).toFixed(2)}`;
 }
 
 export function formatOffset(volts: number) {
-  return `${volts > 0 ? "+" : ""}${volts.toFixed(1)}`;
+  const value = Math.abs(volts) < 0.05 ? 0 : volts;
+  if (value === 0) return "0.0";
+  return `${value < 0 ? "−" : "+"}${Math.abs(value).toFixed(1)}`;
 }
 
 export function formatElapsed(seconds: number) {
@@ -185,10 +195,25 @@ export function useOscilloscope(): OscController {
   const elapsed = useRef(0);
   const drawRef = useRef<(() => void) | null>(null);
   const lastEmitRef = useRef(0);
+  const voltageNodeRef = useRef<HTMLSpanElement | null>(null);
 
   const bindFrame = useCallback((draw: (() => void) | null) => {
     drawRef.current = draw;
   }, []);
+
+  const writeVoltage = useCallback(() => {
+    const node = voltageNodeRef.current;
+    if (!node) return;
+    node.textContent = formatVoltage(signalVoltage(paramsRef.current, phase.current));
+  }, []);
+
+  const bindVoltage = useCallback(
+    (node: HTMLSpanElement | null) => {
+      voltageNodeRef.current = node;
+      if (node) writeVoltage();
+    },
+    [writeVoltage],
+  );
 
   const computeLive = useCallback((): OscLive => {
     const current = paramsRef.current;
@@ -213,6 +238,7 @@ export function useOscilloscope(): OscController {
       phase.current += paramsRef.current.frequency * dt;
 
       drawRef.current?.();
+      writeVoltage();
 
       if (ts - lastEmitRef.current >= READOUT_INTERVAL_MS) {
         lastEmitRef.current = ts;
@@ -224,14 +250,15 @@ export function useOscilloscope(): OscController {
 
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [running, computeLive]);
+  }, [running, computeLive, writeVoltage]);
 
   // Зміна будь-якого параметра на паузі має одразу оновити і кадр, і числа.
   useEffect(() => {
     if (running) return;
     drawRef.current?.();
+    writeVoltage();
     setLive(computeLive());
-  }, [params, running, computeLive]);
+  }, [params, running, computeLive, writeVoltage]);
 
   const setForm = useCallback((form: WaveForm) => {
     setParams((current) => ({ ...current, form }));
@@ -272,21 +299,26 @@ export function useOscilloscope(): OscController {
     if (runningRef.current) {
       setLive(computeLive());
       drawRef.current?.();
+      writeVoltage();
       setRunning(false);
     } else {
       setRunning(true);
     }
-  }, [computeLive]);
+  }, [computeLive, writeVoltage]);
 
   const reset = useCallback(() => {
     phase.current = 0;
     elapsed.current = 0;
     lastEmitRef.current = 0;
+    // paramsRef оновлюється на рендері; для кадру одразу після скидання
+    // підставляємо типові значення синхронно.
+    paramsRef.current = DEFAULT_PARAMS;
     setParams(DEFAULT_PARAMS);
     // Стан розгортки не змінюємо: на паузі скидання лишається на паузі.
     setLive({ voltage: DEFAULT_PARAMS.offset, elapsed: 0 });
     drawRef.current?.();
-  }, []);
+    writeVoltage();
+  }, [writeVoltage]);
 
   const readout = useMemo<OscReadout>(() => {
     const form = FORMS.find((item) => item.id === params.form) ?? FORMS[0];
@@ -307,6 +339,7 @@ export function useOscilloscope(): OscController {
       voltScaleText: `${voltScale} V/поділ`,
       voltScale,
       cyclesText: `≈ ${(windowMs / periodMs).toFixed(1)} періодів у кадрі`,
+      cyclesShortText: `≈ ${(windowMs / periodMs).toFixed(1)}`,
     };
   }, [params]);
 
@@ -325,5 +358,6 @@ export function useOscilloscope(): OscController {
     toggleRunning,
     reset,
     bindFrame,
+    bindVoltage,
   };
 }

@@ -17,24 +17,42 @@ const DPR_CAP = 2.5;
 const TRACE = "#63f2b3";
 
 export function OscilloscopeDevice({ osc }: { osc: OscController }) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const geometryRef = useRef<Geometry>({ width: 0, height: 0, dpr: 1 });
   const stateRef = useRef<DeviceState>({ params: osc.params, running: osc.running });
   stateRef.current = { params: osc.params, running: osc.running };
 
-  const draw = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const { width: w, height: h, dpr } = geometryRef.current;
-    if (!ctx || w < 2 || h < 2) return;
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const geometryRef = useRef<Geometry>({ width: 0, height: 0, dpr: 1 });
+  const backgroundRef = useRef<HTMLCanvasElement | null>(null);
+  const backgroundKeyRef = useRef("");
 
-    const { params } = stateRef.current;
+  /**
+   * Скло, сітка, осі й засічки не залежать від сигналу, тому малюються один раз
+   * у прихований canvas і далі лише копіюються. Перемальовка — тільки при зміні
+   * розміру або DPR.
+   */
+  const paintBackground = useCallback((w: number, h: number, dpr: number) => {
+    let layer = backgroundRef.current;
+    if (!layer) {
+      layer = document.createElement("canvas");
+      backgroundRef.current = layer;
+    }
+
+    const pixelW = Math.round(w * dpr);
+    const pixelH = Math.round(h * dpr);
+    if (layer.width !== pixelW || layer.height !== pixelH) {
+      layer.width = pixelW;
+      layer.height = pixelH;
+      backgroundKeyRef.current = "";
+    }
+
+    const key = `${w}x${h}@${dpr}`;
+    if (backgroundKeyRef.current === key) return layer;
+
+    const ctx = layer.getContext("2d");
+    if (!ctx) return layer;
+
     const cellW = w / DIVISIONS_X;
     const cellH = h / DIVISIONS_Y;
-    const voltScale = pickVoltScale(params.offset, params.amplitude);
-    const toY = (volts: number) => h / 2 - (volts / voltScale) * cellH;
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
@@ -105,9 +123,34 @@ export function OscilloscopeDevice({ osc }: { osc: OscController }) {
     }
     ctx.stroke();
 
+    backgroundKeyRef.current = key;
+    return layer;
+  }, []);
+
+  const draw = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const { width: w, height: h, dpr } = geometryRef.current;
+    if (!ctx || w < 2 || h < 2) return;
+
+    const { params } = stateRef.current;
+    const cellH = h / DIVISIONS_Y;
+    const voltScale = pickVoltScale(params.offset, params.amplitude);
+    const toY = (volts: number) => h / 2 - (volts / voltScale) * cellH;
+
+    // Скло, сітка й осі беруться з кешу — щокадру лише копіюються.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(paintBackground(w, h, dpr), 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     // Траса: правий край — теперішній момент, лівіше — минуле.
     const span = windowSeconds(params.timeDiv) * params.frequency;
-    const step = Math.max(1.25, w / 640);
+    // Крок адаптивний: коли в кадрі багато періодів, дрібний крок прибирає
+    // хибний аліасинг; коли мало — не марнуємо точки.
+    const pxPerCycle = span > 0 ? w / span : w;
+    const step = Math.max(0.35, Math.min(1.25, pxPerCycle / 12));
     const points: Array<[number, number]> = [];
     for (let x = 0; x <= w; x += step) {
       const cycles = osc.phase.current + ((x - w) / w) * span;
@@ -148,7 +191,7 @@ export function OscilloscopeDevice({ osc }: { osc: OscController }) {
     ctx.arc(w - 4, tipY, 2.4, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-  }, [osc.phase]);
+  }, [osc.phase, paintBackground]);
 
   const drawRef = useRef(draw);
   drawRef.current = draw;

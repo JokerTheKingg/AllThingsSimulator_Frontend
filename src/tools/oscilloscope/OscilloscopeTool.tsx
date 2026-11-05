@@ -12,7 +12,6 @@ import {
   TIME_DIVS,
   formatElapsed,
   formatOffset,
-  formatVoltage,
   useOscilloscope,
 } from "./useOscilloscope";
 
@@ -69,7 +68,7 @@ export function OscilloscopeTool() {
             <div className="osc-readout-main">
               <span className="osc-readout-label">МИТТЄВА НАПРУГА · CH1</span>
               <span className="osc-readout-value" aria-live="off">
-                {formatVoltage(osc.live.voltage)}
+                <span ref={osc.bindVoltage} />
                 <i>V</i>
               </span>
               <span className="osc-readout-note">
@@ -115,8 +114,8 @@ export function OscilloscopeTool() {
               <b>{readout.offsetText}</b>
             </div>
             <div>
-              <span>ВІКНО</span>
-              <b>{readout.windowText}</b>
+              <span>ПЕРІОДІВ У КАДРІ</span>
+              <b>{readout.cyclesShortText}</b>
             </div>
           </div>
 

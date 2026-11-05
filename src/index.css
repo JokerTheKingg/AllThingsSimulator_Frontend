@@ -820,11 +820,16 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 @keyframes galarm { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .2; } }
 @keyframes glcd-beam { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
 
+/* Панелі інструментів у темній темі.
+   Історія значень (не видаляти — потрібні для відкату):
+     legacy      background #191c1f / border #454a50  (до 7e36aad, збігається з .tool-card)
+     experimental background #262b31 / border #6a717a (7e36aad, світліше й синіше за тему)
+     current      background #1b1f23 / border #3b4147  (компроміс: видно межу, але не «чужий» шар) */
 :root[data-theme="dark"] .gbench,
 :root[data-theme="dark"] .gpanel {
-  background: #262b31; border-color: #6a717a; box-shadow: 10px 10px 0 #050607;
+  background: #1b1f23; border-color: #3b4147; box-shadow: 10px 10px 0 #050607;
 }
-:root[data-theme="dark"] .ghint { background: #262b31; border-color: #6a717a; box-shadow: 6px 6px 0 #050607; }
+:root[data-theme="dark"] .ghint { background: #1b1f23; border-color: #3b4147; box-shadow: 6px 6px 0 #050607; }
 :root[data-theme="dark"] .ghistory { border-color: #2b2e32; }
 :root[data-theme="dark"] .gchip { border-color: #454a50; }
 
@@ -2184,7 +2189,7 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 .oscilloscope { display: grid; gap: 20px; --gmuted: #6e6a60; }
 :root[data-theme="dark"] .oscilloscope { --gmuted: #a8aeb2; }
 
-.osc-device { max-width: 520px; }
+.osc-device { max-width: 680px; }
 
 .osc-case {
   display: grid; gap: 8px; padding: 10px 10px 8px;
@@ -2219,7 +2224,7 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 
 .osc-tags {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px;
-  font: 400 8px "DM Mono"; letter-spacing: .12em; text-transform: uppercase;
+  font: 400 9px "DM Mono"; letter-spacing: .12em; text-transform: uppercase;
   color: rgba(231, 226, 211, .62);
 }
 
@@ -2257,8 +2262,8 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
 .osc-time { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 
 .osc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.osc-btn-ghost { background: transparent; }
-.osc-btn-ghost:hover:not(:disabled) { background: var(--paper); }
+.osc-btn-ghost { background: transparent; color: var(--ink); }
+.osc-btn-ghost:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
 
 .oscilloscope button:focus-visible,
 .oscilloscope input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
@@ -2284,5 +2289,5 @@ footer > p { color: #9d9b94; font-size: 13px; line-height: 1.6; margin: 0; max-w
     display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
   }
   .osc-actions { grid-template-columns: minmax(0, 1fr); }
-  .osc-tags { font-size: 7px; }
+  .osc-tags { font-size: 9px; }
 }
