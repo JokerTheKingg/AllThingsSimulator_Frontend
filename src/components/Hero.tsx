@@ -87,7 +87,9 @@ export function Hero({ onSurprise }: { onSurprise: () => void }) {
               <span>СЕКУНДИ</span>
               <b>{String(time.getSeconds()).padStart(2, "0")}</b>
             </div>
+            {/* Кнопка-заглушка без дії: прибрана, щоб не було мертвого елемента.
             <button aria-label="Налаштування годинника">↗</button>
+            */}
           </div>
           <div className="orbit orbit-one" aria-hidden="true" />
           <div className="orbit orbit-two" aria-hidden="true" />

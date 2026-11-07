@@ -85,7 +85,7 @@ export function Home() {
 
         {surprise && query === surprise && (
           <div className="surprise-note">
-            Машина обрала для тебе <strong>{surprise}</strong>. Удачі.
+            Машина обрала для тебе <strong>{surprise}</strong>
             <button onClick={resetFilters}>Очистити</button>
           </div>
         )}
