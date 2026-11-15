@@ -8,8 +8,8 @@ import type { RadioStation } from "@/lib/radioApi";
  * в інтерфейсі як «демо-каталог», щоб ніхто не сплутав його з API.
  *
  * Потоки — реальні публічні mp3/aac-стріми (Radio France, Radio Paradise,
- * SRG SSR, KEXP, NTS, РАІ, Радіо Сяйво). Вони можуть змінюватися або бути
- * недоступними з твоєї мережі —
+ * SRG SSR, KEXP, NTS, Hit FM, Radio ROKS, Kiss FM, Радіо Сяйво). Вони можуть
+ * змінюватися або бути недоступними з твоєї мережі —
  * саме тому плеєр має окремий стан помилки. Аудіо грає браузер напряму з
  * `streamUrl`, бекенд у передачі звуку не бере участі.
  *
@@ -114,17 +114,24 @@ export const DEMO_STATIONS: RadioStation[] = [
     streamUrl: "https://stream.ntktv.ua/syaivo.aac",
   },
   {
-    id: "rai-kolomyia",
-    name: "РАІ (Коломия 107.6 FM)",
+    id: "hit-fm",
+    name: "Hit FM",
     country: "Україна",
-    genre: "Еклектика",
-    streamUrl: "https://radio.rai.ua:9000/rai",
+    genre: "Поп",
+    streamUrl: "https://online.hitfm.ua/HitFM",
   },
   {
-    id: "rai-verkhovyna",
-    name: "РАІ (Верховина 106.3 FM)",
+    id: "radio-roks",
+    name: "Radio ROKS",
     country: "Україна",
-    genre: "Еклектика",
-    streamUrl: "https://radio.rai.ua:9000/rai",
+    genre: "Рок",
+    streamUrl: "https://online.radioroks.ua/RadioROKS",
+  },
+  {
+    id: "kiss-fm",
+    name: "Kiss FM",
+    country: "Україна",
+    genre: "Танцювальна",
+    streamUrl: "https://online.kissfm.ua/KissFM",
   },
 ];
