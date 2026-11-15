@@ -111,7 +111,7 @@ export const DEMO_STATIONS: RadioStation[] = [
     name: "Радіо Сяйво (Коломия)",
     country: "Україна",
     genre: "Поп",
-    streamUrl: "https://stream.ntktv.ua/syaivo.aac",
+    streamUrl: "https://stream.ntktv.ua/syaivo.mp3",
   },
   {
     id: "hit-fm",
