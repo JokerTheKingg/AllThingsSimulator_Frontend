@@ -7,8 +7,9 @@ import type { RadioStation } from "@/lib/radioApi";
  * який дозволяє інструменту жити без `VITE_API_URL`. Джерело даних показується
  * в інтерфейсі як «демо-каталог», щоб ніхто не сплутав його з API.
  *
- * Потоки — реальні публічні mp3-стріми (Radio France, Radio Paradise, SRG SSR,
- * KEXP, NTS). Вони можуть змінюватися або бути недоступними з твоєї мережі —
+ * Потоки — реальні публічні mp3/aac-стріми (Radio France, Radio Paradise,
+ * SRG SSR, KEXP, NTS, РАІ, Радіо Сяйво). Вони можуть змінюватися або бути
+ * недоступними з твоєї мережі —
  * саме тому плеєр має окремий стан помилки. Аудіо грає браузер напряму з
  * `streamUrl`, бекенд у передачі звуку не бере участі.
  *
@@ -104,5 +105,26 @@ export const DEMO_STATIONS: RadioStation[] = [
     country: "Швейцарія",
     genre: "Класика",
     streamUrl: "https://stream.srg-ssr.ch/m/rsc_de/mp3_128",
+  },
+  {
+    id: "syaivo",
+    name: "Радіо Сяйво (Коломия)",
+    country: "Україна",
+    genre: "Поп",
+    streamUrl: "https://stream.ntktv.ua/syaivo.aac",
+  },
+  {
+    id: "rai-kolomyia",
+    name: "РАІ (Коломия 107.6 FM)",
+    country: "Україна",
+    genre: "Еклектика",
+    streamUrl: "https://radio.rai.ua:9000/rai",
+  },
+  {
+    id: "rai-verkhovyna",
+    name: "РАІ (Верховина 106.3 FM)",
+    country: "Україна",
+    genre: "Еклектика",
+    streamUrl: "https://radio.rai.ua:9000/rai",
   },
 ];
