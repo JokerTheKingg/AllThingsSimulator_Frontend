@@ -4,7 +4,7 @@ React + Vite + Tailwind v4 + TypeScript. Сайт-колекція інтера�
 (лічильник Гейгера, піксельна лінійка, барометр, термометр, радіо, монетка, осцилограф).
 
 Проєкт семестрової роботи, робиться вдвох. Бекенд — окремий репозиторій
-**AllThingsSimulator_Backend** (приватний, Python/Django + SQLite).
+**AllThingsSimulator_Backend** (приватний, Python/Django).
 
 > Цей файл — документація **для людей і для AI-агентів**, які працюють у цьому репо.
 > Перед тим, як щось міняти — прочитай розділи «Правила» і «Не чіпати».
@@ -199,7 +199,7 @@ hotfix/*   — термінове виправлення, гілка від main
 
 Бекенд: репозиторій **AllThingsSimulator_Backend** (приватний).
 
-**Стек (рішення 2026-10-26): Python + Django, БД — SQLite, REST через Django REST
+**Стек (рішення 2026-10-26): Python + Django, REST через Django REST
 Framework (DRF).** DRF — це шар, який віддає JSON; форма відповіді — те, на що
 спирається фронт.
 
@@ -235,7 +235,7 @@ GET /api/health         -> { "ok": true }
 - `category`: один із `Щоденні інструменти | Симулятори | Експерименти | Випадкове`.
 - `accent`: `red | blue | yellow | green`.
 
-### Бекенд: Django + SQLite
+### Бекенд: Django
 
 Орієнтир структури репозиторію (не догма — догма це контракт вище):
 
@@ -243,7 +243,6 @@ GET /api/health         -> { "ok": true }
 config/       settings.py, urls.py, wsgi.py
 catalog/      models.py, serializers.py, views.py, urls.py
               management/commands/seed_tools.py
-db.sqlite3    не в git (у .gitignore)
 ```
 
 `rest_framework` — в `INSTALLED_APPS`. Серіалізатор `ToolSerializer(ModelSerializer)`
@@ -283,8 +282,6 @@ db.sqlite3    не в git (у .gitignore)
 - **`GET /api/health`** — без звернень до БД, просто `{"ok": true}`.
 - **Сід**: `python manage.py seed_tools` — `update_or_create` за `slug` з 11 записів
   `tools.local.ts`. Idempotent, бо його будуть ганяти повторно.
-- **SQLite достатньо.** Каталог переважно читають, пишуть рідко. Не тягнути Postgres
-  «на майбутнє» — це зайвий деплой і зайві налаштування для семестрової.
 - **Нічого не рахуємо на бекенді** для інструментів: усі симуляції живуть у браузері.
   Бек — довідник каталогу, не обчислювач.
 
@@ -345,7 +342,7 @@ GET /api/radio/stations?search=…&genre=… -> RadioStation[]
 - Реалізовано 8 інструментів — лічильник Гейгера, піксельна лінійка, барометр,
   термометр, компас, радіо, монетка й осцилограф; решта 3 сторінки показують
   стилізовану сцену «в роботі».
-- Бекенд: стек узгоджено (Django + SQLite + DRF), контракт зафіксований вище.
+- Бекенд: стек узгоджено (Django + DRF), контракт зафіксований вище.
   Репозиторій `AllThingsSimulator_Backend` ще **не віддає** `GET /api/tools` —
   фронт живе на `tools.local.ts`. Не зроблено також деплой.
 - Відома розбіжність: `status` у `ToolCard.tsx` не читається — смуга «ВІДКРИТИ

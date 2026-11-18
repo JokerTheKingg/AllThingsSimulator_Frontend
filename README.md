@@ -7,8 +7,7 @@ CRT / Glitch Lab, клітинні автомати, falling sand. Ради пр
 Семестрова проєктна робота, робиться вдвох.
 
 - **Фронтенд** (цей репозиторій): React + Vite + TypeScript.
-- **Бекенд**: окремий репозиторій `AllThingsSimulator_Backend` (Python + Django,
-  SQLite, REST API для каталогу інструментів).
+- **Бекенд**: окремий репозиторій `AllThingsSimulator_Backend` (Python + Django, REST API для каталогу інструментів).
 
 ## Запуск
 

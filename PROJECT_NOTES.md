@@ -11,7 +11,7 @@
 
 Фронтенд сайту-колекції мініінструментів. Семестрова робота вдвох.
 Бекенд — окремий репозиторій `AllThingsSimulator_Backend` (приватний, Python +
-Django, БД SQLite).
+Django).
 
 ## Стек
 
@@ -57,7 +57,7 @@ src/
 5. **Дизайн не переписуємо.** Токени в `:root`, решта — класи з конкретними
    значеннями.
 6. **Одна залежність додана** (react-router-dom). Решта — без залежностей.
-7. **Бекенд: Django + SQLite + DRF** (рішення 2026-10-26). REST віддає той самий
+7. **Бекенд: Django + DRF** (рішення 2026-10-26). REST віддає той самий
    `Tool`, що й `data/types.ts`; жодних обчислень на бекенді — симуляції живуть
    у браузері. Деталі — в `AGENTS.md` і нижче.
 
@@ -113,14 +113,14 @@ src/
 - реалізовано **вісім інструментів з 11(OUTDATED)** — лічильник Гейгера, піксельна лінійка,
   барометр, термометр, компас, радіо, монетка, осцилограф. Далі(OUTDATED): CRT, клітинні
   автомати. Falling Sand — останній;
-- бекенд: стек обрано (Django + SQLite + DRF), але репозиторій
+- бекенд: стек обрано (Django + DRF), але репозиторій
   `AllThingsSimulator_Backend` ще не віддає `GET /api/tools` — фронт живе на
   локальному каталозі;
 - деплой (фронт — Vercel/Netlify, бек — Render/Railway).
 
 ## Бекенд (рішення 2026-10-26)
 
-Стек (рішення 2026-10-26): **Python + Django, БД — SQLite, REST через Django REST
+Стек (рішення 2026-10-26): **Python + Django, REST через Django REST
 Framework (DRF)**. DRF — шар, який віддає JSON; форма відповіді — те, на що
 спирається фронт.
 
@@ -139,7 +139,6 @@ GET /api/health         -> { "ok": true }
 config/       settings.py, urls.py, wsgi.py
 catalog/      models.py, serializers.py, views.py, urls.py
               management/commands/seed_tools.py
-db.sqlite3    не в git
 ```
 
 DRF: `rest_framework` у `INSTALLED_APPS`, `ToolSerializer(ModelSerializer)`,
@@ -876,7 +875,7 @@ CDP-регресія — **129 / 129**, 0 помилок консолі: усі 
 7. **Монетка** — зроблено, перевірено й закомічено (`634f8b4`).
 8. **Осцилограф** — зроблено й перевірено (129/129 CDP), чекає коміту. Наступним
    кроком, якщо знадобиться, — звук розгортки й збереження обраних параметрів.
-9. Реалізувати бек (Django + SQLite + DRF): модель `Tool`, `seed_tools` з 11
+9. Реалізувати бек (Django + DRF): модель `Tool`, `seed_tools` з 11
    інструментів, `GET /api/tools` з порядком `sort_order`→`slug`, CORS для
    `localhost:8443`, `GET /api/health`. Контракт — в `AGENTS.md`.
 10. Каталог радіостанцій на бекенді: модель `RadioStation`, сід із демо-каталогу,
